@@ -29,7 +29,8 @@ get_known_dpsir_node_fields <- function() {
   c(
     "id", "label", "dpsir_category", "subsystem",
     "self_regulation", "growth_rate", "reference_value", "activation_threshold", "descriptor",
-    "endpoint_class", "value_v", "sd", "threshold_level", "threshold_direction", "growth_cap"
+    "endpoint_class", "value_v", "sd", "threshold_level", "threshold_direction", "growth_cap",
+    "threshold_low", "threshold_high"
   )
 }
 
@@ -281,6 +282,27 @@ preflight_import_nodes <- function(nodes_raw, schema = get_default_dpsir_schema(
       not_state <- which(filled & !is_state)
       if (length(not_state) > 0) {
         blocking <- c(blocking, sprintf("Nodes file, row %d: threshold_level is only for State factors.", not_state + 1))
+      }
+    }
+    # Revisao 3 (16/12, D6): uncertainty band of the threshold, in the same
+    # units: threshold_low <= threshold_level <= threshold_high.
+    lvl <- if ("threshold_level" %in% present) suppressWarnings(as.numeric(nodes_raw$threshold_level)) else rep(NA_real_, nrow(nodes_raw))
+    for (field in intersect(c("threshold_low", "threshold_high"), present)) {
+      raw <- nodes_raw[[field]]
+      vals <- suppressWarnings(as.numeric(raw))
+      filled <- !.pf_is_blank(raw)
+      bad <- which(filled & is.na(vals))
+      if (length(bad) > 0) {
+        blocking <- c(blocking, sprintf("Nodes file, row %d: %s '%s' is not a number.", bad + 1, field, trimws(as.character(raw))[bad]))
+      }
+      orphan <- which(filled & !is.na(vals) & is.na(lvl))
+      if (length(orphan) > 0) {
+        blocking <- c(blocking, sprintf("Nodes file, row %d: %s needs a threshold_level.", orphan + 1, field))
+      }
+      wrong <- which(filled & !is.na(vals) & !is.na(lvl) & (if (field == "threshold_low") vals > lvl else vals < lvl))
+      if (length(wrong) > 0) {
+        blocking <- c(blocking, sprintf("Nodes file, row %d: %s must be %s threshold_level.", wrong + 1, field,
+                                        if (field == "threshold_low") "at or below" else "at or above"))
       }
     }
     if ("threshold_direction" %in% present) {
@@ -660,6 +682,15 @@ normalize_dpsir_nodes <- function(nodes, schema = get_default_dpsir_schema()) {
   direction[is.na(level)] <- NA_character_
   nodes$threshold_level <- level
   nodes$threshold_direction <- direction
+  # Revisao 3 (D6): the threshold's uncertainty band (same units). Kept only
+  # with a threshold and on the right side of it; a bound equal to the level
+  # adds nothing.
+  for (field in c("threshold_low", "threshold_high")) {
+    b <- if (field %in% names(nodes)) suppressWarnings(as.numeric(nodes[[field]])) else rep(NA_real_, nrow(nodes))
+    b[is.na(level)] <- NA_real_
+    b[!is.na(b) & (if (field == "threshold_low") b > level else b < level)] <- NA_real_
+    nodes[[field]] <- b
+  }
   nodes$activation_threshold <- NULL
 
   # `temporal_scale` foi aposentado (ver R/schema.R) - removida aqui, nao

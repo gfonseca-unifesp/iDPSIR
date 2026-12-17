@@ -242,6 +242,13 @@ build_node_tooltip <- function(nodes) {
   level <- if ("threshold_level" %in% names(nodes)) suppressWarnings(as.numeric(nodes$threshold_level)) else rep(NA_real_, nrow(nodes))
   dirn <- if ("threshold_direction" %in% names(nodes)) as.character(nodes$threshold_direction) else rep("auto", nrow(nodes))
   threshold_text <- ifelse(is.na(level), "-", paste0(signif(level, 4), ifelse(dirn %in% "both", " (either direction)", "")))
+  # Revisao 3 (D6): the threshold's uncertainty band.
+  b_lo <- if ("threshold_low" %in% names(nodes)) suppressWarnings(as.numeric(nodes$threshold_low)) else rep(NA_real_, nrow(nodes))
+  b_hi <- if ("threshold_high" %in% names(nodes)) suppressWarnings(as.numeric(nodes$threshold_high)) else rep(NA_real_, nrow(nodes))
+  has_band <- !is.na(level) & (!is.na(b_lo) | !is.na(b_hi))
+  threshold_text[has_band] <- paste0(threshold_text[has_band], ", band ",
+                                     signif(ifelse(is.na(b_lo), level, b_lo), 4)[has_band], " to ",
+                                     signif(ifelse(is.na(b_hi), level, b_hi), 4)[has_band])
   # Revisao 2, Fase D: growth trend of the base level and its ceiling.
   gr <- if ("growth_rate" %in% names(nodes)) suppressWarnings(as.numeric(nodes$growth_rate)) else rep(0, nrow(nodes))
   gcap <- if ("growth_cap" %in% names(nodes)) suppressWarnings(as.numeric(nodes$growth_cap)) else rep(NA_real_, nrow(nodes))
@@ -399,6 +406,83 @@ style_edges_for_visual <- function(edges, edge_width_by = "weight", confidence_t
 }
 
 # =====================================================
+# FACTORS WITHOUT THE EXPECTED LINKS (Revisao 3, parecer MBD)
+# =====================================================
+# Shown, not hidden: light grey with a dashed border, the reason in the
+# tooltip and a legend entry, so the user can tell a mistake from a link
+# still to find (missing_links(), R/structural.R).
+
+UNLINKED_NODE_COLOR <- "#d9d9d9"
+
+# =====================================================
+# STATE TRIGGERS OF THE SCENARIO SHOWN (Revisao 3, D6)
+# =====================================================
+# `gates` = state_gates() of the scenario shown (with the response). The
+# links going out of a State whose trigger is closed pass nothing on: thin
+# grey. If the State is closed but its deviation falls inside the
+# threshold's uncertainty band, the trigger could still open: light grey,
+# dashed - "almost there".
+
+GATE_CLOSED_COLOR <- "#9e9e9e"
+GATE_BAND_COLOR <- "#cfcfcf"
+
+gate_edge_status <- function(from, gates) {
+  st <- rep("", length(from))
+  if (is.null(gates) || nrow(gates) == 0) return(st)
+  closed <- gates$id[!gates$open]
+  band <- gates$id[!gates$open & gates$uncertain %in% TRUE]
+  st[from %in% closed] <- "closed"
+  st[from %in% band] <- "band"
+  st
+}
+
+apply_gate_styles <- function(edges, gates) {
+  if (is.null(edges) || nrow(edges) == 0) return(edges)
+  st <- gate_edge_status(as.character(edges$from), gates)
+  edges$gate_status <- st
+  if (!any(nzchar(st))) return(edges)
+  k <- st == "closed"
+  edges$color[k] <- GATE_CLOSED_COLOR
+  edges$dashes[k] <- FALSE
+  edges$width[k] <- pmin(edges$width[k], 1)
+  k <- st == "band"
+  edges$color[k] <- GATE_BAND_COLOR
+  edges$dashes[k] <- TRUE
+  edges$width[k] <- pmin(edges$width[k], 1.5)
+  edges
+}
+
+add_gate_legend <- function(legend_edges, edges) {
+  st <- edges$gate_status
+  if (is.null(st)) return(legend_edges)
+  add <- NULL
+  if (any(st == "closed")) add <- rbind(add, data.frame(label = "Trigger closed\n(nothing passes)", color = GATE_CLOSED_COLOR,
+                                                       arrows = "to", dashes = FALSE, stringsAsFactors = FALSE))
+  if (any(st == "band")) add <- rbind(add, data.frame(label = "Closed, within the\nthreshold's band", color = GATE_BAND_COLOR,
+                                                     arrows = "to", dashes = TRUE, stringsAsFactors = FALSE))
+  if (is.null(add)) legend_edges else rbind(legend_edges, add)
+}
+
+mark_unlinked_nodes <- function(nodes, graph) {
+  nodes$`shapeProperties.borderDashes` <- FALSE
+  ml <- tryCatch(missing_links(graph), error = function(e) NULL)
+  if (is.null(ml) || nrow(ml) == 0 || nrow(nodes) == 0) return(nodes)
+  k <- nodes$id %in% ml$id
+  if (!any(k)) return(nodes)
+  nodes$color[k] <- UNLINKED_NODE_COLOR
+  nodes$`shapeProperties.borderDashes`[k] <- TRUE
+  nodes$title[k] <- paste0(nodes$title[k], "<br><b>Not linked:</b> ",
+                           htmltools::htmlEscape(ml$message[match(nodes$id[k], ml$id)]))
+  nodes
+}
+
+add_unlinked_legend <- function(legend_nodes, nodes) {
+  if (!any(nodes$`shapeProperties.borderDashes` %in% TRUE)) return(legend_nodes)
+  rbind(legend_nodes[, c("label", "color", "shape")],
+        data.frame(label = "Not linked (check)", color = UNLINKED_NODE_COLOR, shape = "dot", stringsAsFactors = FALSE))
+}
+
+# =====================================================
 # PATHWAY HIGHLIGHT (grey out everything outside the set)
 # =====================================================
 
@@ -439,7 +523,8 @@ build_network_visual <- function(
     layout_mode = "layered",
     manual_positions = NULL,
     show_node_legend = TRUE,
-    show_edge_legend = TRUE
+    show_edge_legend = TRUE,
+    gates = NULL
 ) {
   req(nodes)
 
@@ -523,6 +608,7 @@ build_network_visual <- function(
   # ===================================================
 
   nodes$title <- build_node_tooltip(nodes)
+  nodes <- mark_unlinked_nodes(nodes, graph)
   nodes$`font.size` <- node_font_size
 
   # ===================================================
@@ -539,15 +625,17 @@ build_network_visual <- function(
   highlighted <- apply_highlight(nodes, edges, highlighted_nodes)
   nodes <- highlighted$nodes
   edges <- highlighted$edges
+  edges <- apply_gate_styles(edges, gates)
 
   # ===================================================
   # LEGEND AND RENDER
   # ===================================================
 
   legend_nodes <- build_dpsir_legend(schema)
+  legend_nodes <- add_unlinked_legend(legend_nodes, nodes)
   legend_nodes$`font.size` <- legend_font_size
 
-  legend_edges <- build_edge_legend(confidence_threshold)
+  legend_edges <- add_gate_legend(build_edge_legend(confidence_threshold), edges)
   legend_edges$`font.size` <- legend_font_size
 
   widget <- visNetwork(
@@ -634,7 +722,8 @@ build_community_visual <- function(
     manual_positions = NULL,
     show_node_legend = TRUE,
     show_edge_legend = TRUE,
-    use_shapes = TRUE
+    use_shapes = TRUE,
+    gates = NULL
 ) {
   req(nodes)
 
@@ -691,12 +780,15 @@ build_community_visual <- function(
   nodes <- border_by_threshold(nodes)
 
   nodes$title <- build_node_tooltip(nodes)
+  nodes <- mark_unlinked_nodes(nodes, graph)
   nodes$`font.size` <- node_font_size
 
   edges <- style_edges_for_visual(edges, edge_width_by, confidence_threshold)
+  edges <- apply_gate_styles(edges, gates)
 
+  legend_nodes <- add_unlinked_legend(legend_nodes, nodes)
   legend_nodes$`font.size` <- legend_font_size
-  legend_edges <- build_edge_legend(confidence_threshold)
+  legend_edges <- add_gate_legend(build_edge_legend(confidence_threshold), edges)
   legend_edges$`font.size` <- legend_font_size
 
   widget <- visNetwork(

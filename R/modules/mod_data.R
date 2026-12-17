@@ -22,6 +22,8 @@ create_empty_nodes_table <- function() {
     reference_value = numeric(),
     sd = numeric(),
     threshold_level = numeric(),
+    threshold_low = numeric(),
+    threshold_high = numeric(),
     threshold_direction = character(),
     descriptor = character(),
     endpoint_class = character(),
@@ -167,7 +169,11 @@ mod_data_server <- function(id, seed = NULL) {
               inputs = tagList(
                 fileInput(ns("import_nodes_file"), "Nodes (CSV)", accept = ".csv"),
                 fileInput(ns("import_edges_file"), "Edges (CSV, optional)", accept = ".csv"),
-                checkboxInput(ns("import_convert_legacy"), "Convert from older relative weights", value = FALSE)
+                checkboxInput(ns("import_convert_legacy"), "Convert from older relative weights", value = FALSE),
+                tags$p(style = "font-size: 12px; margin: -4px 0 8px 0;",
+                       "Empty templates: ",
+                       downloadLink(ns("template_factors"), "factors (nodes)"), " | ",
+                       downloadLink(ns("template_links"), "links (edges)"))
               ),
               button = actionButton(ns("start_import"), "Import matrices", icon = icon("upload"), width = "100%")
             )
@@ -258,6 +264,18 @@ mod_data_server <- function(id, seed = NULL) {
           rv$graph_message <- ""
       rv$start_message <- "New project started with the default DPSIR schema."
     })
+
+    # Empty CSV templates (header only) for the Import card.
+    output$template_factors <- downloadHandler(
+      filename = function() "idpsir_factors_template.csv",
+      content = function(file) write_template_csv("factors", file),
+      contentType = "text/csv"
+    )
+    output$template_links <- downloadHandler(
+      filename = function() "idpsir_links_template.csv",
+      content = function(file) write_template_csv("links", file),
+      contentType = "text/csv"
+    )
 
     observeEvent(input$start_import, {
       req(input$import_nodes_file)
@@ -598,7 +616,8 @@ mod_data_server <- function(id, seed = NULL) {
         id = "", label = "", dpsir_category = schema_categories(rv$schema)[1],
         subsystem = "",
         self_regulation = DEFAULT_SELF_REGULATION, growth_rate = 0, growth_cap = NA_real_, reference_value = NA_real_,
-        sd = NA_real_, threshold_level = NA_real_, threshold_direction = "auto", descriptor = "",
+        sd = NA_real_, threshold_level = NA_real_, threshold_low = NA_real_, threshold_high = NA_real_,
+        threshold_direction = "auto", descriptor = "",
         endpoint_class = "ecological", value_v = 1
       )
       # Revisao 2, item 2.6: panels follow the level's role, not its name.
@@ -683,6 +702,17 @@ mod_data_server <- function(id, seed = NULL) {
             "Activation threshold, in this factor's own units: the State only passes its effect on (all its outgoing",
             "links together) once it crosses this level - e.g. a fish stock collapse point below the initial level, or a",
             "legal limit for a contaminant above it. Needs the initial level and, ideally, the typical variation."
+          ),
+          # Revisao 3 (D6): uncertainty band of the threshold.
+          fluidRow(
+            column(6, numericInput(ns("nm_threshold_low"), "Threshold band: lower bound", value = num_or_na(d$threshold_low), step = 0.5)),
+            column(6, numericInput(ns("nm_threshold_high"), "Threshold band: upper bound", value = num_or_na(d$threshold_high), step = 0.5))
+          ),
+          tags$p(
+            class = "text-muted", style = "font-size: 12px;",
+            "Optional: where the threshold may really lie (e.g. a confidence interval), same units. The trigger still",
+            "opens at the level above; when the State falls inside this band the results say so, its links show light",
+            "grey and dashed while closed, and the confidence draws the threshold within the band."
           )
         ),
         # Revisao 2, item B1: only for Impact factors (specification V1).
@@ -886,6 +916,12 @@ mod_data_server <- function(id, seed = NULL) {
         showNotification("A threshold level needs the initial level (reference value).", type = "error")
         return()
       }
+      threshold_low <- if (is.na(threshold_level)) NA_real_ else num(input$nm_threshold_low)
+      threshold_high <- if (is.na(threshold_level)) NA_real_ else num(input$nm_threshold_high)
+      if ((!is.na(threshold_low) && threshold_low > threshold_level) || (!is.na(threshold_high) && threshold_high < threshold_level)) {
+        showNotification("The threshold band must contain the threshold level (lower bound <= level <= upper bound).", type = "error")
+        return()
+      }
 
       new_row <- data.frame(
         id = new_id,
@@ -898,6 +934,8 @@ mod_data_server <- function(id, seed = NULL) {
         reference_value = reference_value,
         sd = sd_value,
         threshold_level = threshold_level,
+        threshold_low = threshold_low,
+        threshold_high = threshold_high,
         threshold_direction = if (is.na(threshold_level)) NA_character_ else (input$nm_threshold_direction %||% "auto"),
         descriptor = trimws(input$nm_descriptor %||% ""),
         endpoint_class = if (is_impact_cat) input$nm_endpoint_class %||% "ecological" else NA_character_,
@@ -1257,9 +1295,26 @@ mod_data_server <- function(id, seed = NULL) {
         ))
       }
 
+      # Revisao 3 (parecer MBD): factors without the links their level needs
+      # are kept and listed - the analysis still runs without them.
+      unlinked <- if (length(messages) == 0) {
+        tryCatch(missing_links(build_igraph(rv$nodes, rv$edges, rv$schema))$message, error = function(e) character())
+      } else character()
+
       tagList(
         if (length(messages) == 0) {
           tags$div(class = "alert alert-success", "Everything is valid. Ready to build the graph.")
+        },
+        if (length(unlinked) > 0) {
+          tags$div(
+            class = "alert alert-warning",
+            tags$strong("Factors without the expected links "),
+            "(kept: the analysis runs without them; check whether each is a mistake or a link still to find):",
+            tags$ul(lapply(unlinked, tags$li))
+          )
+        },
+        if (length(messages) == 0) {
+          NULL
         } else {
           tags$div(
             class = "alert alert-warning",

@@ -81,6 +81,12 @@ tight_verdict_links <- function(g, impact_id, pushed, p_D = NULL, p_R = NULL, bu
 # One row per Impact, ordered: worsened Impacts by priority (highest first),
 # then the others. `status`: neutralized, partial, not_covered,
 # worsened_by_response, improved, not_affected.
+# States whose deviation falls inside their threshold band (D6).
+threshold_band_states <- function(gates) {
+  if (is.null(gates) || nrow(gates) == 0 || is.null(gates$uncertain)) return(character())
+  gates$id[gates$uncertain %in% TRUE]
+}
+
 interpret_scenario <- function(g, sc, threshold = 1e-9) {
   s <- sc$sufficiency_df
   if (is.null(s) || nrow(s) == 0) {
@@ -224,6 +230,16 @@ interpret_scenario <- function(g, sc, threshold = 1e-9) {
                             if (sum(!closed$open) == 1) "" else "s", paste(.interp_label(g, closed$id[!closed$open]), collapse = ", "),
                             if (sum(!closed$open) == 1) "it" else "them"))
   }
+  # Revisao 3 (D6): a State inside its threshold's uncertainty band - the
+  # trigger could go either way, so the verdicts behind it depend on where
+  # exactly the threshold lies.
+  band_ids <- unique(c(threshold_band_states(sc$gates_pressure), threshold_band_states(sc$gates_net)))
+  if (length(band_ids) > 0) {
+    msgs <- c(msgs, sprintf("Within the threshold's uncertainty band: %s - the trigger may or may not be crossed, so the verdicts downstream depend on where the threshold really lies (the confidence draws it within the band).",
+                            paste(.interp_label(g, band_ids), collapse = ", ")))
+  }
+  # Revisao 3 (parecer MBD): say which factors the run left without links.
+  msgs <- c(missing_links_note(g), msgs)
   list(impacts = df, headline = headline, messages = msgs)
 }
 
