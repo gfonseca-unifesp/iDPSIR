@@ -36,7 +36,7 @@ Filled-in examples with the same columns: the supplement tables of the paper
 | `threshold_direction` | States with a threshold only: `auto` (the direction comes from the reference level) or `both`. |
 | `endpoint_class` | Impacts only: `ecological`, `service` or `welfare`; default ecological. |
 | `value_v` | Impacts only: relative value from 0 to 1, used only in the priority; default 1. |
-| `descriptor` | Free description, for documentation; not used in calculations. |
+| `descriptor` | Free description of what the factor represents and, where there is one, its indicator (the measured variable and unit, e.g. "stock biomass, kt"). Documentation only; not used in calculations. |
 
 ## Links (`links_template.csv`)
 
