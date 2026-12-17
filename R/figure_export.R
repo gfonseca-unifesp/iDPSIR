@@ -116,8 +116,12 @@ network_dash_flags <- function(g, dash_below = NA) {
 #   highlight_label: legend text for the greyed part.
 #   node_colors:     fill per node id (e.g. communities) instead of the level's
 #                    colour; color_legend = its legend (label -> colour).
+#   gates:           state_gates() of a scenario (Revisao 3, D6): links out
+#                    of a closed State grey; light grey dashed when the State
+#                    is inside its threshold's band.
 network_view <- function(g, schema, shapes = FALSE, dash_below = NA, highlight = NULL, highlight_edges = NULL,
-                         highlight_label = "outside the highlighted pathway", node_colors = NULL, color_legend = NULL) {
+                         highlight_label = "outside the highlighted pathway", node_colors = NULL, color_legend = NULL,
+                         gates = NULL) {
   ids <- igraph::V(g)$name
   cats <- igraph::V(g)$dpsir_category
   fill <- unname(setNames(schema$color, schema$name)[cats])
@@ -132,8 +136,13 @@ network_view <- function(g, schema, shapes = FALSE, dash_below = NA, highlight =
   edge_dim <- if (!hl) rep(FALSE, nrow(el))
               else if (!is.null(highlight_edges)) !as.logical(highlight_edges)
               else !(el[, 1] %in% highlight & el[, 2] %in% highlight)
-  list(shapes = shapes, shape = network_node_shapes(cats, schema, shapes), fill = fill, node_dim = node_dim,
+  # Factors without the links their level needs (missing_links()): grey
+  # with a dashed ring, always shown (Revisao 3, parecer MBD).
+  unlinked <- ids %in% tryCatch(missing_links(g)$id, error = function(e) character())
+  fill[unlinked] <- UNLINKED_NODE_COLOR
+  list(shapes = shapes, shape = network_node_shapes(cats, schema, shapes), fill = fill, node_dim = node_dim, unlinked = unlinked,
        dashed = network_dash_flags(g, dash_below), dash_below = dash_below, edge_dim = edge_dim,
+       edge_gate = gate_edge_status(el[, 1], gates),
        highlight = hl, highlight_label = highlight_label, color_legend = color_legend)
 }
 
@@ -145,7 +154,7 @@ NETWORK_DIM_LINE <- "#d3d7dc"
 # with line type -, the levels' shapes when the nodes are coloured by
 # community, and one for the notes (dashed links, greyed part).
 network_legend_rows <- function(edge_style = "color", v = NULL) {
-  notes <- !is.null(v) && (any(v$dashed) || isTRUE(v$highlight))
+  notes <- !is.null(v) && (any(v$dashed) || isTRUE(v$highlight) || any(v$unlinked) || any(nzchar(v$edge_gate)))
   shape_row <- !is.null(v) && !is.null(v$color_legend) && isTRUE(v$shapes)
   (if (identical(edge_style, "linetype")) 2 else 1) + shape_row + notes
 }
@@ -199,7 +208,9 @@ network_static_height_mm <- function(g, schema, width_mm = 190, font_pt = 8, leg
   }
   n_cols <- length(intersect(schema$name, igraph::V(g)$dpsir_category))
   lay <- network_static_layout(g, schema, wrap = network_label_wrap(width_mm, n_cols, font_pt))
-  round(lay$H * network_line_mm(font_pt) + leg_mm) + 2
+  # A short network (one factor per level) used to give a panel too small to
+  # draw in ("invalid pin"): at least 40 mm of panel.
+  round(max(lay$H * network_line_mm(font_pt), 40) + leg_mm) + 2
 }
 
 # Edge styles: "color" (green increases / vermilion decreases, arrowheads,
@@ -212,7 +223,7 @@ NETWORK_LINE_INK <- "#3a3f47"
 # A low-confidence link (dashed = TRUE) is dashed with colour and dotted
 # with line type (where dashed already means "decreases"); a greyed link
 # (dim = TRUE, outside a highlight) is light grey and thin.
-network_edge_look <- function(sign, beta, edge_style = "color", dashed = FALSE, dim = FALSE) {
+network_edge_look <- function(sign, beta, edge_style = "color", dashed = FALSE, dim = FALSE, gate = "") {
   look <- if (identical(edge_style, "linetype")) {
     cls <- classify_beta(beta)
     if (is.na(cls)) cls <- "moderate"
@@ -223,6 +234,8 @@ network_edge_look <- function(sign, beta, edge_style = "color", dashed = FALSE, 
          lwd = 0.5 + 1.8 * min(1, beta), head = "arrow")
   }
   if (isTRUE(dim)) { look$col <- NETWORK_DIM_LINE; look$lwd <- min(look$lwd, 0.8) }
+  if (identical(gate, "closed")) { look$col <- GATE_CLOSED_COLOR; look$lty <- 1; look$lwd <- min(look$lwd, 0.8) }
+  if (identical(gate, "band")) { look$col <- GATE_BAND_COLOR; look$lty <- 2; look$lwd <- min(look$lwd, 1.2) }
   look
 }
 
@@ -271,6 +284,11 @@ draw_view_nodes <- function(x, y, v, idx, cex) {
   dim <- v$node_dim[idx]
   draw_network_nodes(x, y, v$shape[idx], ifelse(dim, NETWORK_DIM_FILL, v$fill[idx]), cex,
                      border = ifelse(dim, NETWORK_DIM_INK, NETWORK_INK))
+  un <- which(v$unlinked[idx] %in% TRUE)
+  for (i in un) {
+    ring <- network_shape_polygon("dot", x[i], y[i], cex * 1.45)
+    graphics::polygon(ring$x, ring$y, border = NETWORK_INK, lty = 2, lwd = 0.6)
+  }
 }
 
 # Draws one link along the points (bx, by), already trimmed at the nodes.
@@ -310,7 +328,8 @@ draw_view_edges <- function(g, v, x, y, curve, keep, edge_style) {
     if (is.na(x[a]) || is.na(x[b])) next
     bz <- curve(x[a], y[a], x[b], y[b])
     k <- keep(bz$bx, bz$by, a, b)
-    draw_network_edge(bz$bx[k], bz$by[k], network_edge_look(ed$sgn[e], ed$w[e], edge_style, v$dashed[e], v$edge_dim[e]))
+    draw_network_edge(bz$bx[k], bz$by[k], network_edge_look(ed$sgn[e], ed$w[e], edge_style, v$dashed[e], v$edge_dim[e],
+                                                            if (is.null(v$edge_gate)) "" else v$edge_gate[e]))
   }
 }
 
@@ -487,10 +506,22 @@ draw_network_static_legend <- function(schema, cats = NULL, edge_style = "color"
   if (isTRUE(v$highlight)) {
     notes <- c(notes, paste("grey:", v$highlight_label)); lty <- c(lty, 1); col <- c(col, NETWORK_DIM_LINE)
   }
+  gate <- if (is.null(v$edge_gate)) "" else v$edge_gate
+  if (any(gate == "closed")) {
+    notes <- c(notes, "trigger closed"); lty <- c(lty, 1); col <- c(col, GATE_CLOSED_COLOR)
+  }
+  if (any(gate == "band")) {
+    notes <- c(notes, "closed, within the threshold's band"); lty <- c(lty, 2); col <- c(col, GATE_BAND_COLOR)
+  }
+  pch <- rep(NA, length(notes))
+  if (any(v$unlinked)) {
+    notes <- c(notes, "dashed ring: factor without the expected link"); lty <- c(lty, NA); col <- c(col, NETWORK_INK)
+    pch <- c(pch, 1)
+  }
   if (length(notes)) {
     graphics::legend(0.5, row_y(nxt), xjust = 0.5, yjust = 0.5, horiz = TRUE, bty = "n", text.col = NETWORK_INK, cex = 0.9,
                      x.intersp = 0.6, seg.len = 2.2, col = col, lty = lty, lwd = NETWORK_CLASS_LWD[["moderate"]],
-                     legend = notes, text.width = NA)
+                     pch = pch, pt.cex = 1.6, pt.lwd = 0.6, legend = notes, text.width = NA)
   }
 }
 

@@ -1,0 +1,265 @@
+"case","scenario","impact","mode","m","status0","status","v3_0","v3","net0","net","worsening0","n_conv_D","n_conv_N"
+"port","1. Best practices only","I1","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",0.536,-0.112,0.896,6,6
+"port","1. Best practices only","I2","pressures",-0.5,"partial","partial","not_neutralized","not_neutralized",0.92890625,0.123828125,1.034375,6,6
+"port","1. Best practices only","I3","pressures",-0.5,"partial","partial","not_neutralized","not_neutralized",0.7693125,0.04490625,0.91275,6,6
+"port","1. Best practices only","I4","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",0.536,-0.112,0.896,6,6
+"port","1. Best practices only","I1","pressures",-0.25,"partial","partial","not_neutralized","not_neutralized",0.536,0.162,0.896,6,6
+"port","1. Best practices only","I2","pressures",-0.25,"partial","partial","not_neutralized","not_neutralized",0.92890625,0.443408203125,1.034375,6,6
+"port","1. Best practices only","I3","pressures",-0.25,"partial","partial","not_neutralized","not_neutralized",0.7693125,0.32516015625,0.91275,6,6
+"port","1. Best practices only","I4","pressures",-0.25,"partial","partial","not_neutralized","not_neutralized",0.536,0.162,0.896,6,6
+"port","1. Best practices only","I1","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.536,1.01,0.896,6,6
+"port","1. Best practices only","I2","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.92890625,1.602294921875,1.034375,6,6
+"port","1. Best practices only","I3","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.7693125,1.40724609375,0.91275,6,6
+"port","1. Best practices only","I4","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.536,1.01,0.896,6,6
+"port","1. Best practices only","I1","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.536,1.584,0.896,6,6
+"port","1. Best practices only","I2","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.92890625,2.485546875,1.034375,6,6
+"port","1. Best practices only","I3","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.7693125,2.26884375,0.91275,6,6
+"port","1. Best practices only","I4","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.536,1.584,0.896,6,6
+"port","1. Best practices only","I1","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.536,0.158,0.896,6,6
+"port","1. Best practices only","I2","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.92890625,0.21611328125,1.034375,6,6
+"port","1. Best practices only","I3","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.7693125,0.1704140625,0.91275,6,6
+"port","1. Best practices only","I4","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.536,0.158,0.896,6,6
+"port","1. Best practices only","I1","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.536,0.3195,0.896,6,6
+"port","1. Best practices only","I2","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.92890625,0.50438232421875,1.034375,6,6
+"port","1. Best practices only","I3","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.7693125,0.4080849609375,0.91275,6,6
+"port","1. Best practices only","I4","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.536,0.3195,0.896,6,6
+"port","1. Best practices only","I1","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.536,0.8075,0.896,6,6
+"port","1. Best practices only","I2","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.92890625,1.50177001953125,1.034375,6,6
+"port","1. Best practices only","I3","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.7693125,1.2705322265625,0.91275,6,6
+"port","1. Best practices only","I4","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.536,0.8075,0.896,6,6
+"port","1. Best practices only","I1","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.536,1.134,0.896,6,6
+"port","1. Best practices only","I2","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.92890625,2.23505859375,1.034375,6,6
+"port","1. Best practices only","I3","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.7693125,1.9281796875,0.91275,6,6
+"port","1. Best practices only","I4","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.536,1.134,0.896,6,6
+"port","2. + Runoff treatment","I1","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",0.44,-0.208,0.896,6,6
+"port","2. + Runoff treatment","I2","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",0.12890625,-0.676171875,1.034375,6,6
+"port","2. + Runoff treatment","I3","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",0.1753125,-0.54909375,0.91275,6,6
+"port","2. + Runoff treatment","I4","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",0.44,-0.208,0.896,6,6
+"port","2. + Runoff treatment","I1","pressures",-0.25,"partial","partial","not_neutralized","not_neutralized",0.44,0.0660000000000001,0.896,6,6
+"port","2. + Runoff treatment","I2","pressures",-0.25,"partial","neutralized","not_neutralized","neutralized",0.12890625,-0.356591796875,1.034375,6,6
+"port","2. + Runoff treatment","I3","pressures",-0.25,"partial","neutralized","not_neutralized","neutralized",0.1753125,-0.26883984375,0.91275,6,6
+"port","2. + Runoff treatment","I4","pressures",-0.25,"partial","partial","not_neutralized","not_neutralized",0.44,0.0660000000000001,0.896,6,6
+"port","2. + Runoff treatment","I1","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.44,0.914,0.896,6,6
+"port","2. + Runoff treatment","I2","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.12890625,0.802294921875,1.034375,6,6
+"port","2. + Runoff treatment","I3","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.1753125,0.81324609375,0.91275,6,6
+"port","2. + Runoff treatment","I4","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.44,0.914,0.896,6,6
+"port","2. + Runoff treatment","I1","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.44,1.488,0.896,6,6
+"port","2. + Runoff treatment","I2","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.12890625,1.685546875,1.034375,6,6
+"port","2. + Runoff treatment","I3","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.1753125,1.67484375,0.91275,6,6
+"port","2. + Runoff treatment","I4","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.44,1.488,0.896,6,6
+"port","2. + Runoff treatment","I1","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.44,0.22,0.896,6,4
+"port","2. + Runoff treatment","I2","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.12890625,0.0322265625,1.034375,6,4
+"port","2. + Runoff treatment","I3","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.1753125,0.043828125,0.91275,6,4
+"port","2. + Runoff treatment","I4","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.44,0.22,0.896,6,4
+"port","2. + Runoff treatment","I1","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.44,0.33,0.896,6,4
+"port","2. + Runoff treatment","I2","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.12890625,0.0725097656250001,1.034375,6,4
+"port","2. + Runoff treatment","I3","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.1753125,0.0986132812500001,0.91275,6,4
+"port","2. + Runoff treatment","I4","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.44,0.33,0.896,6,4
+"port","2. + Runoff treatment","I1","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.44,0.55,0.896,6,4
+"port","2. + Runoff treatment","I2","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.12890625,0.201416015625,1.034375,6,4
+"port","2. + Runoff treatment","I3","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.1753125,0.27392578125,0.91275,6,4
+"port","2. + Runoff treatment","I4","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.44,0.55,0.896,6,4
+"port","2. + Runoff treatment","I1","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.44,0.66,0.896,6,4
+"port","2. + Runoff treatment","I2","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.12890625,0.2900390625,1.034375,6,4
+"port","2. + Runoff treatment","I3","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.1753125,0.394453125,0.91275,6,4
+"port","2. + Runoff treatment","I4","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.44,0.66,0.896,6,4
+"port","3. + Work window during dredging","I1","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.72,0.896,6,6
+"port","3. + Work window during dredging","I2","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.826171875,1.034375,6,6
+"port","3. + Work window during dredging","I3","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.75309375,0.91275,6,6
+"port","3. + Work window during dredging","I4","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.72,0.896,6,6
+"port","3. + Work window during dredging","I1","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.446,0.896,6,6
+"port","3. + Work window during dredging","I2","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.506591796875,1.034375,6,6
+"port","3. + Work window during dredging","I3","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.47283984375,0.91275,6,6
+"port","3. + Work window during dredging","I4","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.446,0.896,6,6
+"port","3. + Work window during dredging","I1","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.072,0.402,0.896,6,6
+"port","3. + Work window during dredging","I2","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.0210937499999999,0.652294921875,1.034375,6,6
+"port","3. + Work window during dredging","I3","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.0286875,0.60924609375,0.91275,6,6
+"port","3. + Work window during dredging","I4","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.072,0.402,0.896,6,6
+"port","3. + Work window during dredging","I1","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.072,0.976,0.896,6,6
+"port","3. + Work window during dredging","I2","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.0210937499999999,1.535546875,1.034375,6,6
+"port","3. + Work window during dredging","I3","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.0286875,1.47084375,0.91275,6,6
+"port","3. + Work window during dredging","I4","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.072,0.976,0.896,6,6
+"port","3. + Work window during dredging","I1","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.036,0.896,6,4
+"port","3. + Work window during dredging","I2","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.00527343750000001,1.034375,6,4
+"port","3. + Work window during dredging","I3","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.00717187500000002,0.91275,6,4
+"port","3. + Work window during dredging","I4","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.036,0.896,6,4
+"port","3. + Work window during dredging","I1","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.0540000000000001,0.896,6,4
+"port","3. + Work window during dredging","I2","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.011865234375,1.034375,6,4
+"port","3. + Work window during dredging","I3","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.0161367187499999,0.91275,6,4
+"port","3. + Work window during dredging","I4","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.0540000000000001,0.896,6,4
+"port","3. + Work window during dredging","I1","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.0900000000000002,0.896,6,4
+"port","3. + Work window during dredging","I2","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.032958984375,1.034375,6,4
+"port","3. + Work window during dredging","I3","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.04482421875,0.91275,6,4
+"port","3. + Work window during dredging","I4","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.0900000000000002,0.896,6,4
+"port","3. + Work window during dredging","I1","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.108,0.896,6,4
+"port","3. + Work window during dredging","I2","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.0474609374999997,1.034375,6,4
+"port","3. + Work window during dredging","I3","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.0645468749999998,0.91275,6,4
+"port","3. + Work window during dredging","I4","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.108,0.896,6,4
+"port","4. Runoff treatment starts late","I1","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.72,0.896,6,6
+"port","4. Runoff treatment starts late","I2","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.826171875,1.034375,6,6
+"port","4. Runoff treatment starts late","I3","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.75309375,0.91275,6,6
+"port","4. Runoff treatment starts late","I4","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.72,0.896,6,6
+"port","4. Runoff treatment starts late","I1","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.446,0.896,6,6
+"port","4. Runoff treatment starts late","I2","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.506591796875,1.034375,6,6
+"port","4. Runoff treatment starts late","I3","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.47283984375,0.91275,6,6
+"port","4. Runoff treatment starts late","I4","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.446,0.896,6,6
+"port","4. Runoff treatment starts late","I1","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.072,0.402,0.896,6,6
+"port","4. Runoff treatment starts late","I2","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.0210937499999999,0.652294921875,1.034375,6,6
+"port","4. Runoff treatment starts late","I3","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.0286875,0.60924609375,0.91275,6,6
+"port","4. Runoff treatment starts late","I4","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.072,0.402,0.896,6,6
+"port","4. Runoff treatment starts late","I1","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.072,0.976,0.896,6,6
+"port","4. Runoff treatment starts late","I2","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.0210937499999999,1.535546875,1.034375,6,6
+"port","4. Runoff treatment starts late","I3","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.0286875,1.47084375,0.91275,6,6
+"port","4. Runoff treatment starts late","I4","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.072,0.976,0.896,6,6
+"port","4. Runoff treatment starts late","I1","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.036,0.896,6,4
+"port","4. Runoff treatment starts late","I2","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.00527343750000001,1.034375,6,4
+"port","4. Runoff treatment starts late","I3","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.00717187500000002,0.91275,6,4
+"port","4. Runoff treatment starts late","I4","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.036,0.896,6,4
+"port","4. Runoff treatment starts late","I1","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.0540000000000001,0.896,6,4
+"port","4. Runoff treatment starts late","I2","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.011865234375,1.034375,6,4
+"port","4. Runoff treatment starts late","I3","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.0161367187499999,0.91275,6,4
+"port","4. Runoff treatment starts late","I4","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.0540000000000001,0.896,6,4
+"port","4. Runoff treatment starts late","I1","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.0900000000000002,0.896,6,4
+"port","4. Runoff treatment starts late","I2","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.032958984375,1.034375,6,4
+"port","4. Runoff treatment starts late","I3","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.04482421875,0.91275,6,4
+"port","4. Runoff treatment starts late","I4","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.0900000000000002,0.896,6,4
+"port","4. Runoff treatment starts late","I1","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.108,0.896,6,4
+"port","4. Runoff treatment starts late","I2","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.0210937499999999,-0.0474609374999997,1.034375,6,4
+"port","4. Runoff treatment starts late","I3","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.0286875,-0.0645468749999998,0.91275,6,4
+"port","4. Runoff treatment starts late","I4","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.072,-0.108,0.896,6,4
+"kenya","1. Existing measures, as written","I1","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",0.284,-1.301,1.85,7,7
+"kenya","1. Existing measures, as written","I2","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",0.244125,-1.028953125,1.524375,7,7
+"kenya","1. Existing measures, as written","I3","pressures",-0.5,"partial","partial","not_neutralized","not_neutralized",0.640125,0.11784375,0.696375,7,7
+"kenya","1. Existing measures, as written","I1","pressures",-0.25,"partial","neutralized","not_neutralized","neutralized",0.284,-0.7475625,1.85,7,7
+"kenya","1. Existing measures, as written","I2","pressures",-0.25,"partial","neutralized","not_neutralized","neutralized",0.244125,-0.568810546875,1.524375,7,7
+"kenya","1. Existing measures, as written","I3","pressures",-0.25,"partial","partial","not_neutralized","not_neutralized",0.640125,0.3354609375,0.696375,7,7
+"kenya","1. Existing measures, as written","I1","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.284,1.9418125,1.85,7,7
+"kenya","1. Existing measures, as written","I2","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.244125,1.507201171875,1.524375,7,7
+"kenya","1. Existing measures, as written","I3","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.640125,1.0318359375,0.696375,7,7
+"kenya","1. Existing measures, as written","I1","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.284,4.374,1.85,7,7
+"kenya","1. Existing measures, as written","I2","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.244125,3.317765625,1.524375,7,7
+"kenya","1. Existing measures, as written","I3","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.640125,1.51059375,0.696375,7,7
+"kenya","1. Existing measures, as written","I1","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.284,0.0625,1.85,7,8
+"kenya","1. Existing measures, as written","I2","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.244125,0.071015625,1.524375,7,8
+"kenya","1. Existing measures, as written","I3","joint",-0.5,"partial","worsened_by_response","not_neutralized","not_neutralized",0.640125,0.248765625,0.696375,7,8
+"kenya","1. Existing measures, as written","I1","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.284,0.1501875,1.85,7,8
+"kenya","1. Existing measures, as written","I2","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.244125,0.148552734375,1.524375,7,8
+"kenya","1. Existing measures, as written","I3","joint",-0.25,"partial","worsened_by_response","not_neutralized","not_neutralized",0.640125,0.417708984375,0.696375,7,8
+"kenya","1. Existing measures, as written","I1","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.284,0.4703125,1.85,7,8
+"kenya","1. Existing measures, as written","I2","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.244125,0.350244140625,1.524375,7,8
+"kenya","1. Existing measures, as written","I3","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.640125,0.933837890625,0.696375,7,8
+"kenya","1. Existing measures, as written","I1","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.284,0.715499999999999,1.85,7,8
+"kenya","1. Existing measures, as written","I2","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.244125,0.459421874999999,1.524375,7,8
+"kenya","1. Existing measures, as written","I3","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.640125,1.316671875,0.696375,7,8
+"kenya","2. Existing measures, as enforced (30%)","I1","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",1.3802,-0.2048,1.85,7,7
+"kenya","2. Existing measures, as enforced (30%)","I2","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",1.1403,-0.132778125,1.524375,7,7
+"kenya","2. Existing measures, as enforced (30%)","I3","pressures",-0.5,"partial","partial","not_neutralized","not_neutralized",0.6795,0.15721875,0.696375,7,7
+"kenya","2. Existing measures, as enforced (30%)","I1","pressures",-0.25,"partial","partial","not_neutralized","not_neutralized",1.3802,0.3486375,1.85,7,7
+"kenya","2. Existing measures, as enforced (30%)","I2","pressures",-0.25,"partial","partial","not_neutralized","not_neutralized",1.1403,0.327364453125,1.524375,7,7
+"kenya","2. Existing measures, as enforced (30%)","I3","pressures",-0.25,"partial","partial","not_neutralized","not_neutralized",0.6795,0.3748359375,0.696375,7,7
+"kenya","2. Existing measures, as enforced (30%)","I1","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",1.3802,3.0380125,1.85,7,7
+"kenya","2. Existing measures, as enforced (30%)","I2","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",1.1403,2.403376171875,1.524375,7,7
+"kenya","2. Existing measures, as enforced (30%)","I3","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.6795,1.0712109375,0.696375,7,7
+"kenya","2. Existing measures, as enforced (30%)","I1","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",1.3802,5.4702,1.85,7,7
+"kenya","2. Existing measures, as enforced (30%)","I2","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",1.1403,4.213940625,1.524375,7,7
+"kenya","2. Existing measures, as enforced (30%)","I3","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.6795,1.54996875,0.696375,7,7
+"kenya","2. Existing measures, as enforced (30%)","I1","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",1.3802,0.20425,1.85,7,8
+"kenya","2. Existing measures, as enforced (30%)","I2","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",1.1403,0.1972125,1.524375,7,8
+"kenya","2. Existing measures, as enforced (30%)","I3","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.6795,0.1355625,0.696375,7,8
+"kenya","2. Existing measures, as enforced (30%)","I1","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",1.3802,0.6179625,1.85,7,8
+"kenya","2. Existing measures, as enforced (30%)","I2","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",1.1403,0.5425734375,1.524375,7,8
+"kenya","2. Existing measures, as enforced (30%)","I3","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.6795,0.3309609375,0.696375,7,8
+"kenya","2. Existing measures, as enforced (30%)","I1","joint",0.25,"partial","partial","not_neutralized","not_neutralized",1.3802,2.5965625,1.85,7,8
+"kenya","2. Existing measures, as enforced (30%)","I2","joint",0.25,"partial","partial","not_neutralized","not_neutralized",1.1403,2.0562890625,1.524375,7,8
+"kenya","2. Existing measures, as enforced (30%)","I3","joint",0.25,"partial","worsened_by_response","not_neutralized","not_neutralized",0.6795,1.2322265625,0.696375,7,8
+"kenya","2. Existing measures, as enforced (30%)","I1","joint",0.5,"partial","partial","not_neutralized","not_neutralized",1.3802,4.37265,1.85,7,8
+"kenya","2. Existing measures, as enforced (30%)","I2","joint",0.5,"partial","partial","not_neutralized","not_neutralized",1.1403,3.3564375,1.524375,7,8
+"kenya","2. Existing measures, as enforced (30%)","I3","joint",0.5,"partial","worsened_by_response","not_neutralized","not_neutralized",0.6795,2.0401875,0.696375,7,8
+"kenya","3. + Recommended measures","I1","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",0.3098,-1.2752,1.85,7,7
+"kenya","3. + Recommended measures","I2","pressures",-0.5,"partial","neutralized","not_neutralized","neutralized",0.4122,-0.860878125,1.524375,7,7
+"kenya","3. + Recommended measures","I3","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.2106,-0.73288125,0.696375,7,7
+"kenya","3. + Recommended measures","I1","pressures",-0.25,"partial","neutralized","not_neutralized","neutralized",0.3098,-0.7217625,1.85,7,7
+"kenya","3. + Recommended measures","I2","pressures",-0.25,"partial","neutralized","not_neutralized","neutralized",0.4122,-0.400735546875,1.524375,7,7
+"kenya","3. + Recommended measures","I3","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.2106,-0.5152640625,0.696375,7,7
+"kenya","3. + Recommended measures","I1","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.3098,1.9676125,1.85,7,7
+"kenya","3. + Recommended measures","I2","pressures",0.25,"partial","partial","not_neutralized","not_neutralized",0.4122,1.675276171875,1.524375,7,7
+"kenya","3. + Recommended measures","I3","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.2106,0.1811109375,0.696375,7,7
+"kenya","3. + Recommended measures","I1","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.3098,4.3998,1.85,7,7
+"kenya","3. + Recommended measures","I2","pressures",0.5,"partial","partial","not_neutralized","not_neutralized",0.4122,3.485840625,1.524375,7,7
+"kenya","3. + Recommended measures","I3","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.2106,0.65986875,0.696375,7,7
+"kenya","3. + Recommended measures","I1","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.3098,0.07045,1.85,7,8
+"kenya","3. + Recommended measures","I2","joint",-0.5,"partial","partial","not_neutralized","not_neutralized",0.4122,0.1062,1.524375,7,8
+"kenya","3. + Recommended measures","I3","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.2106,-0.14445,0.696375,7,8
+"kenya","3. + Recommended measures","I1","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.3098,0.1663875,1.85,7,8
+"kenya","3. + Recommended measures","I2","joint",-0.25,"partial","partial","not_neutralized","not_neutralized",0.4122,0.23540625,1.524375,7,8
+"kenya","3. + Recommended measures","I3","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.2106,-0.19220625,0.696375,7,8
+"kenya","3. + Recommended measures","I1","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.3098,0.5059375,1.85,7,8
+"kenya","3. + Recommended measures","I2","joint",0.25,"partial","partial","not_neutralized","not_neutralized",0.4122,0.63421875,1.524375,7,8
+"kenya","3. + Recommended measures","I3","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.2106,-0.18984375,0.696375,7,8
+"kenya","3. + Recommended measures","I1","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.3098,0.760049999999999,1.85,7,8
+"kenya","3. + Recommended measures","I2","joint",0.5,"partial","partial","not_neutralized","not_neutralized",0.4122,0.899099999999999,1.524375,7,8
+"kenya","3. + Recommended measures","I3","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.2106,-0.12015,0.696375,7,8
+"kenya","4. All measures, fully complied","I1","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.7864,-2.3714,1.85,7,7
+"kenya","4. All measures, fully complied","I2","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.483975,-1.757053125,1.524375,7,7
+"kenya","4. All measures, fully complied","I3","pressures",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.249975,-0.77225625,0.696375,7,7
+"kenya","4. All measures, fully complied","I1","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.7864,-1.8179625,1.85,7,7
+"kenya","4. All measures, fully complied","I2","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.483975,-1.296910546875,1.524375,7,7
+"kenya","4. All measures, fully complied","I3","pressures",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.249975,-0.5546390625,0.696375,7,7
+"kenya","4. All measures, fully complied","I1","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.7864,0.871412499999999,1.85,7,7
+"kenya","4. All measures, fully complied","I2","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.483975,0.779101171875,1.524375,7,7
+"kenya","4. All measures, fully complied","I3","pressures",0.25,"neutralized","partial","neutralized","not_neutralized",-0.249975,0.1417359375,0.696375,7,7
+"kenya","4. All measures, fully complied","I1","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.7864,3.3036,1.85,7,7
+"kenya","4. All measures, fully complied","I2","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.483975,2.589665625,1.524375,7,7
+"kenya","4. All measures, fully complied","I3","pressures",0.5,"neutralized","partial","neutralized","not_neutralized",-0.249975,0.62049375,0.696375,7,7
+"kenya","4. All measures, fully complied","I1","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.7864,-0.0713,1.85,7,8
+"kenya","4. All measures, fully complied","I2","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.483975,-0.019996875,1.524375,7,8
+"kenya","4. All measures, fully complied","I3","joint",-0.5,"neutralized","neutralized","neutralized","neutralized",-0.249975,-0.031246875,0.696375,7,8
+"kenya","4. All measures, fully complied","I1","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.7864,-0.3013875,1.85,7,8
+"kenya","4. All measures, fully complied","I2","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.483975,-0.158614453125,1.524375,7,8
+"kenya","4. All measures, fully complied","I3","joint",-0.25,"neutralized","neutralized","neutralized","neutralized",-0.249975,-0.105458203125,0.696375,7,8
+"kenya","4. All measures, fully complied","I1","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.7864,-1.6203125,1.85,7,8
+"kenya","4. All measures, fully complied","I2","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.483975,-1.071826171875,1.524375,7,8
+"kenya","4. All measures, fully complied","I3","joint",0.25,"neutralized","neutralized","neutralized","neutralized",-0.249975,-0.488232421875,0.696375,7,8
+"kenya","4. All measures, fully complied","I1","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.7864,-2.8971,1.85,7,8
+"kenya","4. All measures, fully complied","I2","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.483975,-1.997915625,1.524375,7,8
+"kenya","4. All measures, fully complied","I3","joint",0.5,"neutralized","neutralized","neutralized","neutralized",-0.249975,-0.843665625,0.696375,7,8
+"srilanka","savepoint scenario","I1","pressures",-0.5,"improved","improved","not_affected","not_affected",-0.16351875,-0.16351875,0,0,0
+"srilanka","savepoint scenario","I2","pressures",-0.5,"improved","improved","not_affected","not_affected",-0.9,-0.9,0,0,0
+"srilanka","savepoint scenario","I3","pressures",-0.5,"improved","improved","not_affected","not_affected",-0.05450625,-0.05450625,0,0,0
+"srilanka","savepoint scenario","I4","pressures",-0.5,"improved","improved","not_affected","not_affected",-0.2907,-0.2907,0,0,0
+"srilanka","savepoint scenario","I5","pressures",-0.5,"improved","improved","not_affected","not_affected",-0.16351875,-0.16351875,0,0,0
+"srilanka","savepoint scenario","I1","pressures",-0.25,"improved","improved","not_affected","not_affected",-0.16351875,-0.16351875,0,0,0
+"srilanka","savepoint scenario","I2","pressures",-0.25,"improved","improved","not_affected","not_affected",-0.9,-0.9,0,0,0
+"srilanka","savepoint scenario","I3","pressures",-0.25,"improved","improved","not_affected","not_affected",-0.05450625,-0.05450625,0,0,0
+"srilanka","savepoint scenario","I4","pressures",-0.25,"improved","improved","not_affected","not_affected",-0.2907,-0.2907,0,0,0
+"srilanka","savepoint scenario","I5","pressures",-0.25,"improved","improved","not_affected","not_affected",-0.16351875,-0.16351875,0,0,0
+"srilanka","savepoint scenario","I1","pressures",0.25,"improved","improved","not_affected","not_affected",-0.16351875,-0.16351875,0,0,0
+"srilanka","savepoint scenario","I2","pressures",0.25,"improved","improved","not_affected","not_affected",-0.9,-0.9,0,0,0
+"srilanka","savepoint scenario","I3","pressures",0.25,"improved","improved","not_affected","not_affected",-0.05450625,-0.05450625,0,0,0
+"srilanka","savepoint scenario","I4","pressures",0.25,"improved","improved","not_affected","not_affected",-0.2907,-0.2907,0,0,0
+"srilanka","savepoint scenario","I5","pressures",0.25,"improved","improved","not_affected","not_affected",-0.16351875,-0.16351875,0,0,0
+"srilanka","savepoint scenario","I1","pressures",0.5,"improved","improved","not_affected","not_affected",-0.16351875,-0.16351875,0,0,0
+"srilanka","savepoint scenario","I2","pressures",0.5,"improved","improved","not_affected","not_affected",-0.9,-0.9,0,0,0
+"srilanka","savepoint scenario","I3","pressures",0.5,"improved","improved","not_affected","not_affected",-0.05450625,-0.05450625,0,0,0
+"srilanka","savepoint scenario","I4","pressures",0.5,"improved","improved","not_affected","not_affected",-0.2907,-0.2907,0,0,0
+"srilanka","savepoint scenario","I5","pressures",0.5,"improved","improved","not_affected","not_affected",-0.16351875,-0.16351875,0,0,0
+"srilanka","savepoint scenario","I1","joint",-0.5,"improved","improved","not_affected","not_affected",-0.16351875,-0.1125984375,0,0,4
+"srilanka","savepoint scenario","I2","joint",-0.5,"improved","improved","not_affected","not_affected",-0.9,-0.45,0,0,4
+"srilanka","savepoint scenario","I3","joint",-0.5,"improved","improved","not_affected","not_affected",-0.05450625,-0.0375328125,0,0,4
+"srilanka","savepoint scenario","I4","joint",-0.5,"improved","improved","not_affected","not_affected",-0.2907,-0.200175,0,0,4
+"srilanka","savepoint scenario","I5","joint",-0.5,"improved","improved","not_affected","not_affected",-0.16351875,-0.1125984375,0,0,4
+"srilanka","savepoint scenario","I1","joint",-0.25,"improved","improved","not_affected","not_affected",-0.16351875,-0.145768359375,0,0,4
+"srilanka","savepoint scenario","I2","joint",-0.25,"improved","improved","not_affected","not_affected",-0.9,-0.675,0,0,4
+"srilanka","savepoint scenario","I3","joint",-0.25,"improved","improved","not_affected","not_affected",-0.05450625,-0.048589453125,0,0,4
+"srilanka","savepoint scenario","I4","joint",-0.25,"improved","improved","not_affected","not_affected",-0.2907,-0.25914375,0,0,4
+"srilanka","savepoint scenario","I5","joint",-0.25,"improved","improved","not_affected","not_affected",-0.16351875,-0.145768359375,0,0,4
+"srilanka","savepoint scenario","I1","joint",0.25,"improved","improved","not_affected","not_affected",-0.16351875,-0.165849609375,0,0,4
+"srilanka","savepoint scenario","I2","joint",0.25,"improved","improved","not_affected","not_affected",-0.9,-1.125,0,0,4
+"srilanka","savepoint scenario","I3","joint",0.25,"improved","improved","not_affected","not_affected",-0.05450625,-0.055283203125,0,0,4
+"srilanka","savepoint scenario","I4","joint",0.25,"improved","improved","not_affected","not_affected",-0.2907,-0.29484375,0,0,4
+"srilanka","savepoint scenario","I5","joint",0.25,"improved","improved","not_affected","not_affected",-0.16351875,-0.165849609375,0,0,4
+"srilanka","savepoint scenario","I1","joint",0.5,"improved","improved","not_affected","not_affected",-0.16351875,-0.1527609375,0,0,4
+"srilanka","savepoint scenario","I2","joint",0.5,"improved","improved","not_affected","not_affected",-0.9,-1.35,0,0,4
+"srilanka","savepoint scenario","I3","joint",0.5,"improved","improved","not_affected","not_affected",-0.05450625,-0.0509203125,0,0,4
+"srilanka","savepoint scenario","I4","joint",0.5,"improved","improved","not_affected","not_affected",-0.2907,-0.271575,0,0,4
+"srilanka","savepoint scenario","I5","joint",0.5,"improved","improved","not_affected","not_affected",-0.16351875,-0.1527609375,0,0,4

@@ -77,9 +77,11 @@ prediction_reliability <- function(g, p_D, n_simulations = 300, seed = 42, thres
   matches <- matrix(NA_integer_, n_simulations, length(impact_ids), dimnames = list(NULL, impact_ids))
   g_sim <- g
   draws <- resample_edge_weights(g, w, low, high, n_simulations, seed, structural, absence)
+  th_draws <- resample_thresholds(g, n_simulations, seed)   # Revisao 3 (D6)
   with_local_seed(seed, {
     for (sim in seq_len(n_simulations)) {
       E(g_sim)$weight <- draws[sim, ]
+      if (!is.null(th_draws)) g_sim <- apply_threshold_draw(g_sim, th_draws[sim, ])
       B <- effect_matrix(g_sim)
       if (spectral_radius(B) >= 1 - 1e-9) next
       # Revisao 3 (found by the simulated networks): closing a trigger zeroes

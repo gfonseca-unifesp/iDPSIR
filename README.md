@@ -82,7 +82,14 @@ order before acting on it.
 
 Only two things are required: the **factors**, each with its DPSIR level, and the
 **links**, each with its **sign**. Everything else has a default, and the application
-says how many links rely on one.
+says how many links rely on one. Empty tables to fill in a spreadsheet are in
+[`templates/`](templates/) (with a column dictionary) and on the app's Import card.
+
+A factor without the links its level needs (a Pressure that reaches no State, a State
+that nothing moves, an Impact that nothing worsens, a Response that acts on nothing) is
+kept, drawn grey with a dashed border, and listed in the Review step, next to the
+results, in the report and at the top of **Data needs**: the analysis runs without it,
+and the team decides whether it is a mistake or a link still to find.
 
 | Item | Default | What it changes |
 |---|---|---|
@@ -93,6 +100,7 @@ says how many links rely on one.
 | Growth rate and cap of a factor | none | Temporal reading only (when a response stops being enough) |
 | Reference level and SD of a factor | none (pushes in SD) | Pushes, thresholds and temporal levels in real units |
 | Threshold of a State (critical level, in its units) | none (always on) | Whether the State passes its effects on |
+| Uncertainty band of a threshold (lower and upper bound, same units) | none | Flags verdicts that depend on where the threshold lies; the confidence draws the threshold within the band |
 | Impact class and value v | ecological, v = 1 | Priority |
 | Scenario: pushed factors and strengths (100% = 1 SD, up to 500%); mode (every window, once, or a period) | — / every window | Everything downstream |
 
@@ -109,11 +117,11 @@ from the three cases.
 | **Strength needed** | How many times stronger would the response need to be? |
 | **Confidence** (100 or 300 draws, fixed seed; optionally with structural uncertainty) | In what share of resampled networks does the verdict hold? |
 | **Holds for self-regulation 0.25–1** | Does the static verdict depend on how fast deviations fade? |
-| **State triggers** | Is a State's threshold crossed with the pressure alone, and does the response close it? |
+| **State triggers** | Is a State's threshold crossed with the pressure alone, and does the response close it? Is the State inside the threshold's uncertainty band? |
 | **Priority and rank stability** | Which Impact first (value × effect × reliability × share uncovered), and does the order survive ±20% in the values? |
 | **Temporal simulation** | When is each Impact neutralized, and does the neutralization last? |
 | **Interpretation** | The same results in plain language: the status of each Impact, tight verdicts with the links to check, a coverage chart, scenarios side by side |
-| **Data needs** | What to measure or look up first, ranked by how likely it is to change a verdict |
+| **Data needs** | What to measure or look up first, ranked by how likely it is to change a verdict; factors without their expected links come first |
 | **Strength and confidence of the network** | Where the strengths come from, how much each factor's variation the network explains, loop amplification, how uncertain the end-to-end effects are |
 | **Report and savepoint** | A self-contained HTML record of the network, its sources, scenarios, parameters and seed; one portable file that reproduces every number |
 
@@ -243,9 +251,10 @@ has five tabs: Graph, Scenarios, Interpretation, Metrics and Report.
   report section, and a **Rank stability** column (share of 500 variations - values v
   changed by up to 20%, product or weighted-sum index - in which each Impact keeps its
   rank). **Include structural uncertainty** also drops links from the resampled draws,
-  more often the weaker their evidence (0.2 expert/policy/blank, 0.1 literature or
-  observations, 0 for definitions, regressions, calibrations and strengths estimated
-  from data). The sufficiency reading above is deliberately static and ignores
+  with a probability set by the **evidence type recorded** for each link - not by any
+  judgement of the source's quality: 0.2 for expert judgement, policy or no type
+  recorded; 0.1 for literature or observations; 0 for definitions, regressions,
+  calibrations and strengths estimated from data. The sufficiency reading above is deliberately static and ignores
   a node's `self_regulation` on purpose — that attribute (and `growth_rate`) only
   feeds the optional temporal simulation below, never the primary verdict. **Reach**
   always shows how many factors — and how many Impacts — a response's influence can
@@ -337,6 +346,9 @@ the factor's own units, where that growth stops, e.g. a licence cap), `reference
 node form also accepts a coefficient of variation), `threshold_level` (optional, State
 only, blank for most — the level in the factor's own units at which ALL of its outgoing
 edges switch on together; see [State triggers](#state-triggers)),
+`threshold_low`/`threshold_high` (optional, State with a threshold only — the
+threshold's uncertainty band in the same units, e.g. a confidence interval; see
+[State triggers](#state-triggers)),
 `threshold_direction` (optional: `auto`, the default, reads the direction from the
 initial level; `both` counts a move of that size either way), `descriptor` (optional
 free-text description of what the factor represents — documentation only, not read by
@@ -452,6 +464,18 @@ deviation has crossed *z* in its direction. It is used by both readings:
   two readings can disagree, as in the Gnanapragasam example, where the stock's trigger
   (B_MSY) stays closed in a single instant and opens by accumulation in 2012 (window 8).
 
+**Threshold band.** A critical level is rarely known exactly. A State can carry a band
+(`threshold_low`, `threshold_high`, e.g. a confidence interval) around its threshold.
+The trigger still opens at the threshold itself, so the verdicts do not change; but when
+the State's deviation falls inside the band, the *State triggers* table says "within
+band", the Interpretation says that the verdicts downstream depend on where the threshold
+really lies, the State enters **Data needs** next to the States without a threshold, and
+the confidence draws the threshold uniformly within the band in every simulation. On the
+Graph tab (and in the downloaded network figure), after a scenario is applied, the links
+out of a State whose trigger is closed are grey, and light grey and dashed when the State
+is inside its band — it could still cross. The temporal level table gives the first
+window in which the State enters the band.
+
 Pushes are shares of one standard deviation (100% = 1 SD, up to 500%); a factor with a
 typical variation also takes its push in its own units. Older files with an
 `activation_threshold` fraction *f* are converted on load to a threshold level
@@ -505,15 +529,26 @@ typical variation also takes its push in its own units. Older files with an
 - **Garbage in, garbage out.** iDPSIR compares and ranks responses given the knowledge
   encoded in the network. Its conclusions are only as good as the structure, signs and
   strengths it is given.
-- **Linear propagation.** Effects add up except where a threshold intervenes. Strength
-  classes are a qualitative default, not measured effects.
+- **Linear propagation: cumulative effects are additive.** Where several pressures
+  reach the same factor, their effects add up; the network has no term for synergy or
+  antagonism between them (except where a threshold intervenes). A screening in
+  [`analysis/interaction_check/`](analysis/interaction_check/) multiplies the joint
+  effect of converging pressures by ±25% and ±50%: in 1,000 simulated networks it
+  changed 8–17% of the verdicts, mostly the tight ones; treat a tight verdict where
+  pressures converge as open to interactions. Strength classes are a qualitative
+  default, not measured effects.
+- **Responses are set, not triggered.** A Response acts with the strength set in the
+  scenario. Draw an Impact → Response link only for a response that reacts to the
+  Impact by rule (e.g. a quota cut when catches fall): it creates a feedback loop. The
+  three example networks have none.
 - **The static reading assumes full self-regulation.** It is one instant with
   self-regulation 1, and a verdict can depend on that assumption. The app reports
   whether it does.
 - **The temporal reading shows dynamics, not forecasts.** It reveals delayed, indirect
   and threshold effects and how long a response holds, not absolute forecasts. Runs with
   strongly amplifying loops can diverge.
-- **Thresholds are on–off switches.** Treat them as hypotheses.
+- **Thresholds are on–off switches.** Treat them as hypotheses; a threshold band
+  shows how much a verdict depends on where the switch is.
 - **Priority is the least stable output.** It depends on elicited values.
 - **Structural uncertainty covers only drawn links.** It is the possible absence of
   links that were drawn, not links nobody drew.
@@ -548,6 +583,7 @@ iDPSIR/
 │   ├── loop_analysis.R, responses.R
 │   └── modules/               # Shiny modules: wizard, data steps, Graph, Scenarios + Interpretation, Metrics, Report
 ├── data/                      # example networks as CSV, Sri Lanka parameters and observed effort
+├── templates/                 # empty CSV tables (factors, links) and their column dictionary
 ├── data-raw/                  # scripts that build the examples and their first-run versions, the Sri Lanka variant,
 │                              #   and every number, table and figure of the paper (manuscript_*.R)
 ├── docs/                      # tutorial.html, example savepoints, example figures, CHANGELOG.md
@@ -555,6 +591,7 @@ iDPSIR/
 │   ├── templates/             # validate_network.R: test any saved network against observed data (step 6)
 │   ├── validation_srilanka/   # the template configured for the Sri Lankan case
 │   ├── sim_networks/          # pre-registered experiment with 1,000 simulated networks
+│   ├── interaction_check/     # screening: would synergy or antagonism between pressures change the verdicts?
 │   └── tool_search/           # documented search of existing tools (Table 1 of the paper)
 ├── tests/testthat/            # test suite; fixtures/ holds older-format savepoints and the frozen paper numbers
 ├── legacy/                    # code no longer used (older equilibrium engine), kept for reference

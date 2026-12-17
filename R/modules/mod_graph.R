@@ -63,7 +63,11 @@ mod_graph_ui <- function(id) {
         checkboxInput(ns("use_shapes"), "Use DPSIR shapes", value = TRUE),
         selectInput(ns("subsystem_filter"), "Subsystem", choices = "All"),
         checkboxInput(ns("show_node_legend"), "Show category/community legend", value = TRUE),
-        checkboxInput(ns("show_edge_legend"), "Show edge-type legend", value = TRUE)
+        checkboxInput(ns("show_edge_legend"), "Show edge-type legend", value = TRUE),
+        checkboxInput(ns("show_gates"), "Show State triggers of the scenario shown", value = TRUE),
+        helpText(style = "margin-top:-8px; font-size:12px;",
+                 "After a scenario is applied: links out of a State whose trigger is closed are grey; light grey dashed",
+                 "when the State is inside its threshold's uncertainty band (it could still cross).")
       ),
 
       box(
@@ -160,7 +164,7 @@ mod_graph_ui <- function(id) {
   )
 }
 
-mod_graph_server <- function(id, schema, nodes, edges, graph, positions, set_positions, epoch = NULL) {
+mod_graph_server <- function(id, schema, nodes, edges, graph, positions, set_positions, epoch = NULL, scenario_gates = NULL) {
   moduleServer(id, function(input, output, session) {
     # The Explore tab is built only when step 6 is first reached, so an
     # update sent before the dropdown existed was lost (it only offered
@@ -324,6 +328,12 @@ mod_graph_server <- function(id, schema, nodes, edges, graph, positions, set_pos
       if (is.null(input$palette) || identical(input$palette, "model")) schema() else apply_schema_palette(schema(), input$palette)
     })
 
+    # Revisao 3 (D6): gates of the scenario shown, when asked for.
+    shown_gates_view <- reactive({
+      if (!isTRUE(input$show_gates) || is.null(scenario_gates)) return(NULL)
+      scenario_gates()
+    })
+
     output$network <- renderVisNetwork({
       req(graph())
       req(filtered_graph())
@@ -351,7 +361,8 @@ mod_graph_server <- function(id, schema, nodes, edges, graph, positions, set_pos
           manual_positions = manual_positions,
           show_node_legend = input$show_node_legend,
           show_edge_legend = input$show_edge_legend,
-          use_shapes = input$use_shapes
+          use_shapes = input$use_shapes,
+          gates = shown_gates_view()
         )
       } else {
         build_network_visual(
@@ -372,7 +383,8 @@ mod_graph_server <- function(id, schema, nodes, edges, graph, positions, set_pos
           layout_mode = input$layout_mode,
           manual_positions = manual_positions,
           show_node_legend = input$show_node_legend,
-          show_edge_legend = input$show_edge_legend
+          show_edge_legend = input$show_edge_legend,
+          gates = shown_gates_view()
         )
       }
 
@@ -654,7 +666,8 @@ mod_graph_server <- function(id, schema, nodes, edges, graph, positions, set_pos
              positions = if (identical(layout, "screen") && !is.null(filtered_nodes()) && nrow(filtered_nodes()) > 0)
                compute_effective_layout(filtered_nodes(), schema(), layout_mode = "layered", x_spacing = d_x_spacing(),
                                         y_spacing = d_y_spacing(), manual_positions = positions())),
-        if (!is.null(g)) net_highlight(g), net_community())
+        if (!is.null(g)) net_highlight(g), net_community(),
+        if (isTRUE(net_opt("gates", TRUE)) && !is.null(shown_gates_view())) list(gates = shown_gates_view()))
     }
     register_figure_export(input, output, session, "network_static", filename = "network",
       draw = function() do.call(draw_network_static, net_args()),
@@ -683,6 +696,8 @@ mod_graph_server <- function(id, schema, nodes, edges, graph, positions, set_pos
                                   selected = if (community) "community" else "level")),
             column(6, selectInput(key("highlight"), "Highlight", choices = hl_choices, selected = hl_default))
           ),
+          if (!is.null(shown_gates_view()))
+            checkboxInput(key("gates"), "State triggers of the scenario shown (closed: grey; within the threshold's band: light grey dashed)", value = TRUE),
           if (!community) helpText("To colour the nodes by community, choose it in the Communities box first."),
           if (length(hl_choices) == 1) helpText("To highlight, pick a pathway (Pathway highlight box) or select a node (graph or Nodes box).")
         )

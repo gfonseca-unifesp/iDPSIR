@@ -47,7 +47,7 @@ nodes$descriptor <- c(
   "Loss of phytoplankton primary production when turbidity blocks light.",
   "Collection and treatment of the terminal's runoff before it reaches the bay.",
   "Dredging restricted to the environmentally least sensitive period.",
-  "General good practices (dredging methods, speed limits, housekeeping).")
+  "General good practices (dredging methods, speed limits, waste and spill management).")
 mk <- function(f, t, cls, sg) data.frame(from = f, to = t, strength_class = cls, interaction_type = sg, stringsAsFactors = FALSE)
 edges <- rbind(
   mk("D1","P2","strong","positive"), mk("D3","P2","moderate","positive"), mk("D2","P1","strong","positive"),
@@ -59,7 +59,7 @@ edges <- rbind(
   mk("R1","P1","strong","negative"), mk("R4","P2","strong","negative"),
   mk("R5","D1","moderate","negative"), mk("R5","D3","moderate","negative"))
 edges$evidence_type <- "expert_assessment"; edges$reference <- ""
-edges$reference[edges$from %in% c("D1","D2","D3")] <- "EIA"
+edges$reference[edges$from %in% c("D1","D2","D3")] <- "Expert judgement (illustrative; typical port EIA impacts)"
 
 if (sys.nframe() == 0) {
   setwd("tests/testthat"); suppressMessages(suppressWarnings(source("helper-setup.R"))); setwd("../..")

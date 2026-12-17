@@ -13,7 +13,9 @@
 # verdicts in similar proportions (18.9% and 15.9%), growth trends rarely
 # (4.3%), and changes concentrate near neutralization (odds ratio 5.4). So:
 #   1. link_tight and threshold_missing, alternated (links by how much they
-#      move the net, States by how many worsened Impacts they reach);
+#      move the net, States by how many worsened Impacts they reach); a
+#      State whose deviation falls inside its threshold band
+#      (threshold_uncertain, D6) ranks with the States without a threshold;
 #   2. threshold_unanchored (the threshold's z rests on a default reference
 #      or SD);
 #   3. link_assumed_reaching (assumed strength, no reference, on a path from
@@ -23,6 +25,9 @@
 #      applied - a monitoring item);
 #   5. growth_missing (only when the temporal simulation is on: growth
 #      changes when a response stops being enough, rarely whether it is).
+# Before all of them (Revisao 3, parecer MBD): factors without the links
+# their level needs (missing_links()) - a structural gap, the knowledge to
+# obtain first, with or without a scenario.
 # Without a scenario only the structural items are returned (States without
 # a threshold that reach an Impact; assumed links on a Driver -> Impact
 # path, unranked).
@@ -30,6 +35,8 @@
 DATA_NEEDS_COLUMNS <- c("priority_rank", "type", "item", "affects", "why", "current_source", "suggested_source", "effect")
 
 DATA_NEEDS_SOURCES <- c(
+  threshold_uncertain = "narrow the threshold: more monitoring near the critical level, dose-response or legal/quality standard",
+  link_missing = "check the diagram: a mistake, or a link to find and document (literature, monitoring, expert elicitation)",
   link_tight = "regression on monitoring data (r2 with n), a published effect size, or calibration against an observed series",
   threshold_missing = "monitoring series, legal/quality standard, literature",
   threshold_unanchored = "baseline monitoring: typical level (reference) and its SD",
@@ -84,6 +91,13 @@ data_needs <- function(g, sc = NULL, temporal = FALSE, threshold = 1e-9, n_links
                                             effect = effect, key = key, stringsAsFactors = FALSE)
   }
 
+  ml <- missing_links(g)
+  for (k in seq_len(nrow(ml))) {
+    why <- sub("^'[^']*' \\([^)]*\\) ", "", ml$message[k])
+    add("link_missing", sprintf("%s (%s)", ml$label[k], ml$category[k]), "-",
+        paste0(toupper(substring(why, 1, 1)), substring(why, 2)), "none")
+  }
+
   if (has_scenario) {
     s <- sc$sufficiency_df
     if (is.null(s) || nrow(s) == 0) s <- sufficiency(g, p_D, p_R)
@@ -125,6 +139,16 @@ data_needs <- function(g, sc = NULL, temporal = FALSE, threshold = 1e-9, n_links
       add("threshold_missing", lab(st), paste(lab(hit), collapse = "; "),
           "No threshold: the State never switches its links; thresholds change verdicts as often as strengths",
           "none", effect = NA_real_, key = length(hit))
+    }
+
+    # 1c. (D6) States whose deviation falls inside their threshold band.
+    gp <- if (!is.null(sc$gates_pressure)) sc$gates_pressure else state_gates(g, p_D)
+    gn <- if (!is.null(sc$gates_net)) sc$gates_net else state_gates(g, p_D + p_R)
+    for (st in unique(c(threshold_band_states(gp), threshold_band_states(gn)))) {
+      hit <- if (length(worsened)) worsened[reach(st, worsened)[1, ]] else character()
+      add("threshold_uncertain", lab(st), if (length(hit)) paste(lab(hit), collapse = "; ") else "-",
+          "The deviation falls inside the threshold's uncertainty band: the trigger may or may not open",
+          "band", effect = NA_real_, key = length(hit) + 0.5)
     }
 
     # 3. Assumed links without a reference on a path from a push to a
@@ -216,12 +240,12 @@ data_needs <- function(g, sc = NULL, temporal = FALSE, threshold = 1e-9, n_links
   # thresholds (by Impacts reached); then the other blocks.
   ord_within <- function(d) d[order(-ifelse(is.na(d$key), -Inf, d$key)), , drop = FALSE]
   lt <- ord_within(df[df$type == "link_tight", , drop = FALSE])
-  tm <- ord_within(df[df$type == "threshold_missing", , drop = FALSE])
+  tm <- ord_within(df[df$type %in% c("threshold_uncertain", "threshold_missing"), , drop = FALSE])
   n1 <- max(nrow(lt), nrow(tm))
   block1 <- do.call(rbind, lapply(seq_len(n1), function(i) rbind(if (i <= nrow(lt)) lt[i, ], if (i <= nrow(tm)) tm[i, ])))
   rest <- lapply(c("threshold_unanchored", "link_assumed_reaching", "response_strength", "growth_missing"),
                  function(t) ord_within(df[df$type == t, , drop = FALSE]))
-  df <- do.call(rbind, c(list(block1), rest))
+  df <- do.call(rbind, c(list(df[df$type == "link_missing", , drop = FALSE], block1), rest))
   df$priority_rank <- seq_len(nrow(df))
   df$effect <- round(df$effect, 4)
   rownames(df) <- NULL
@@ -238,7 +262,7 @@ DATA_NEEDS_INTRO <- paste(
 # Labels for display (UI and report).
 format_data_needs <- function(df) {
   if (nrow(df) == 0) return(df)
-  type_label <- c(link_tight = "Link behind a tight verdict", threshold_missing = "State without threshold",
+  type_label <- c(link_missing = "Factor without the expected link", threshold_uncertain = "State within its threshold band", link_tight = "Link behind a tight verdict", threshold_missing = "State without threshold",
                   threshold_unanchored = "Threshold without reference/SD", link_assumed_reaching = "Assumed link on a path",
                   response_strength = "Response strength actually applied", growth_missing = "Driver without growth trend")
   data.frame(`#` = df$priority_rank, Type = unname(type_label[df$type]), Item = df$item, Affects = df$affects,

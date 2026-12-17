@@ -145,6 +145,16 @@ build_full_report_html <- function(
   }
 
   sections <- c(sections, list(tags$h2("Report summary")), meta_rows)
+  # Revisao 3 (parecer MBD): factors without the links their level needs.
+  unlinked <- tryCatch(missing_links(graph), error = function(e) NULL)
+  if (!is.null(unlinked) && nrow(unlinked) > 0) {
+    sections <- c(sections, list(tags$div(
+      class = "report-warning",
+      tags$strong("Factors without the expected links"),
+      " (kept in the network; the results were computed without them - check whether each is a mistake or a link still to find):",
+      tags$ul(lapply(unlinked$message, tags$li))
+    )))
+  }
   if (!is.null(scenario_def_rows)) {
     sections <- c(sections, list(
       report_html_table(scenario_def_rows),

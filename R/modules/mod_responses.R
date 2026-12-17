@@ -180,7 +180,12 @@ mod_responses_ui <- function(id) {
         column(width = 4,
           selectInput(ns("n_simulations"), "Simulations (confidence)", choices = APP_SIMULATION_CHOICES, selected = APP_MAX_SIMULATIONS),
           # Revisao 3, E3.1.
-          checkboxInput(ns("structural_uncertainty"), "Include structural uncertainty (links with weaker evidence may be absent)", value = FALSE),
+          # Parecer MBD (37): "weaker" was read as a judgement of the source's
+          # quality; the probability comes only from the evidence TYPE recorded.
+          checkboxInput(ns("structural_uncertainty"), "Include structural uncertainty (links may be absent, more often by recorded evidence type)", value = FALSE),
+          helpText(style = "margin-top:-8px; font-size:12px;",
+                   "Chance of a link being absent in a draw, from its recorded evidence type (not from the quality of the source):",
+                   "0.2 expert judgement, policy or none recorded; 0.1 literature or observation; 0 definition, regression, calibration or a strength estimated from data."),
           uiOutput(ns("apply_time_note"))
         ),
         column(width = 4, br(), actionButton(ns("apply_scenario"), "Apply scenario", icon = icon("play"), class = "btn-success", width = "100%"))
@@ -989,7 +994,11 @@ mod_responses_server <- function(id, schema, nodes, edges, graph, restore_state 
         req(sc)
         lab <- function(ids) { l <- nodes()$label[match(ids, nodes()$id)]; ifelse(is.na(l), ids, l) }
         txt <- function(ids, st) if (length(ids) == 0) "none" else paste(sprintf("%s at %d%%", lab(ids), round(st[ids])), collapse = ", ")
-        helpText(sprintf("Pressure: %s. Response: %s.", txt(sc$pressure_active, sc$pressure_strengths), txt(sc$active, sc$strengths)))
+        unlinked <- tryCatch(missing_links_note(graph()), error = function(e) NULL)
+        tagList(
+          helpText(sprintf("Pressure: %s. Response: %s.", txt(sc$pressure_active, sc$pressure_strengths), txt(sc$active, sc$strengths))),
+          if (!is.null(unlinked)) div(class = "alert alert-warning", style = "padding: 6px 10px; font-size: 13px;", unlinked)
+        )
       })
       observeEvent(input[[sid]], {
         if (!identical(input[[sid]], shown_source())) shown_source(input[[sid]])
@@ -1760,6 +1769,7 @@ mod_responses_server <- function(id, schema, nodes, edges, graph, restore_state 
 
     list(
       current_scenario = current_scenario,
+      shown_scenario = shown_scenario,
       response_nodes = response_nodes,
       saved_scenarios = reactive(saved_scenarios$list),
       scenario_state = current_scenario_state

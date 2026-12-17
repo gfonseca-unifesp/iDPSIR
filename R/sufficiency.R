@@ -286,10 +286,14 @@ sufficiency_confidence <- function(g, p_D, p_R, n_simulations = 300, seed = 42, 
   worsening0 <- if (gated) propagate(gated_effect_matrix(g, p_D, B0), p_D)[impact_ids] else propagate(B0, p_D)[impact_ids]
   affected <- abs(worsening0) > threshold
   draws <- resample_edge_weights(g, base_weight, low, high, n_simulations, seed, structural, absence)
+  # Revisao 3 (D6): States with a threshold band get a threshold drawn
+  # within it in every simulation (NULL = no band: nothing changes).
+  th_draws <- if (gated) resample_thresholds(g, n_simulations, seed) else NULL
   attr_structural <- structural
   with_local_seed(seed, {
     for (sim in seq_len(n_simulations)) {
       E(g_sim)$weight <- draws[sim, ]
+      if (!is.null(th_draws)) g_sim <- apply_threshold_draw(g_sim, th_draws[sim, ])
       B_sim <- effect_matrix(g_sim)
       if (spectral_radius(B_sim) >= 1 - 1e-9) next
       # Revisao 2, item C2: the gates are re-evaluated in every draw.
@@ -320,6 +324,7 @@ sufficiency_confidence <- function(g, p_D, p_R, n_simulations = 300, seed = 42, 
   )
   attr(out, "skipped") <- skipped
   attr(out, "structural") <- attr_structural
+  attr(out, "threshold_bands") <- !is.null(th_draws)
   out
 }
 

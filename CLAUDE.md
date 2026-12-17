@@ -196,6 +196,27 @@ registradas no roadmap).
   `priority_robustness()` (v ± 20%, produto × soma) → coluna "Rank stability", nota e
   mensagem na Interpretation quando o topo é instável (< 80%).
 
+- **Parecer da coautora (16/12; plano em `manuscrito_v9/PLANO_v10_parecer_MBD.md`):**
+  - D1-A: respostas são decididas no cenário, não acionadas (nenhum exemplo tem I→R; não marcar
+    Resposta sem I→R);
+  - fatores sem a ligação esperada (`missing_links()`, `R/structural.R`): mantidos, cinza com
+    borda tracejada, aviso na Review, nota no cenário/Interpretation/relatório, linha
+    `link_missing` no topo de Data needs;
+  - tabelas vazias em `templates/` (de `TEMPLATE_*_COLUMNS`, `R/io.R`; `data-raw/templates_build.R`)
+    e links no card de importação;
+  - faixa do limiar (`threshold_low`/`threshold_high`): a comporta continua no limiar; dentro da
+    faixa = "within band" (tabela de gatilhos, Interpretation, Data needs `threshold_uncertain`,
+    tabela temporal); a confiança sorteia o limiar na faixa (`resample_thresholds()`, semente
+    própria: sem faixa os números não mudam); no grafo/figura, ligações de Estado fechado em
+    cinza e, dentro da faixa, cinza-claro tracejado (`gates` do cenário mostrado);
+  - texto da incerteza estrutural: probabilidade pelo **tipo** de evidência registrado, não pela
+    qualidade da fonte;
+  - porto: "housekeeping" → "waste and spill management"; referência "EIA" → "Expert judgement
+    (illustrative; typical port EIA impacts)";
+  - D3 (interações): triagem em `analysis/interaction_check/`; decisão: **só texto** (Limitações
+    do manuscrito e README), sem botão no app;
+  - manuscrito v10 em `manuscrito_v10/` (track changes sobre a v9; `NOTAS_v10.md`).
+
 Revisão 2 executada até a Fase 4 (branches `revisao2-fase0` … `revisao2-fase4`; ver o
 roadmap). Coautora: Marcela Bergo Davanso (`CITATION.cff`, `LICENSE`, `DESCRIPTION`; UNIFESP). Pendências conhecidas: PDF da especificação de relevância a atualizar (seções 4 e
 7.4, V5 com eficácia = cobertura); mesclar as branches da Revisão 2 em `main`.

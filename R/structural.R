@@ -269,6 +269,73 @@ growth_warnings <- function(nodes) {
   out
 }
 
+# Revisao 3 (parecer MBD, 16/12): factors without the links their level
+# needs. They stay in the network (the analysis is never blocked) and are
+# reported, so the user can decide whether a factor is a mistake or a link
+# still to find. Expected links by role:
+#   driver   - an outgoing link (it acts on nothing otherwise);
+#   pressure - an outgoing link (a pressure may have no Driver: the
+#              scenario can push it directly);
+#   state    - an incoming link (nothing moves it) and an outgoing one
+#              (it reaches no Impact);
+#   impact   - an incoming link (an Impact -> Response link is optional:
+#              responses are set in the scenario, not triggered);
+#   feedback - an outgoing link (a Response that acts on nothing);
+#   custom levels (e.g. sub-driver) - at least one link.
+# Returns one row per factor: id, label, category, problem (isolated,
+# no_outgoing, no_incoming, or both for a State), message.
+missing_links <- function(g) {
+  empty <- data.frame(id = character(), label = character(), category = character(), problem = character(),
+                      message = character(), stringsAsFactors = FALSE)
+  if (is.null(g) || igraph::vcount(g) == 0) return(empty)
+  ids <- igraph::V(g)$name
+  lab <- igraph::V(g)$label
+  lab[is.na(lab) | !nzchar(lab)] <- ids[is.na(lab) | !nzchar(lab)]
+  cats <- igraph::V(g)$dpsir_category
+  role <- node_roles(g)
+  n_in <- igraph::degree(g, mode = "in")
+  n_out <- igraph::degree(g, mode = "out")
+  rows <- list()
+  for (i in seq_along(ids)) {
+    r <- role[i]
+    need_out <- is.na(r) || r %in% c("driver", "pressure", "state", "feedback")
+    need_in <- !is.na(r) && r %in% c("state", "impact")
+    miss_out <- need_out && n_out[i] == 0
+    miss_in <- need_in && n_in[i] == 0
+    isolated <- n_in[i] == 0 && n_out[i] == 0
+    if (is.na(r) && !isolated) next
+    if (!miss_out && !miss_in && !isolated) next
+    what <- sprintf("'%s' (%s)", lab[i], cats[i])
+    msg <- if (isolated) {
+      sprintf("%s has no links: it stays in the network but takes no part in the results.", what)
+    } else if (miss_in && miss_out) {
+      sprintf("%s receives no link and has none going out: nothing moves it and it reaches no Impact.", what)
+    } else if (miss_in) {
+      if (identical(r, "impact")) sprintf("%s receives no link: nothing in the network worsens it.", what)
+      else sprintf("%s receives no link: no pressure can move it.", what)
+    } else {
+      if (identical(r, "feedback")) sprintf("%s acts on nothing: it cannot mitigate any Impact.", what)
+      else sprintf("%s has no link going out: it cannot reach any Impact.", what)
+    }
+    problem <- if (isolated) "isolated" else if (miss_in && miss_out) "no_incoming_outgoing" else if (miss_in) "no_incoming" else "no_outgoing"
+    rows[[length(rows) + 1]] <- data.frame(id = ids[i], label = lab[i], category = cats[i], problem = problem,
+                                           message = msg, stringsAsFactors = FALSE)
+  }
+  if (length(rows) == 0) return(empty)
+  do.call(rbind, rows)
+}
+
+MISSING_LINK_LABEL <- c(isolated = "no links", no_incoming = "no incoming link", no_outgoing = "no link going out",
+                        no_incoming_outgoing = "no link in or out")
+
+# One line for the results and the report: which factors the run left out.
+missing_links_note <- function(g) {
+  ml <- missing_links(g)
+  if (nrow(ml) == 0) return(NULL)
+  sprintf("Run without the missing links of: %s. Check whether each is a mistake or a link still to find (listed in Data needs).",
+          paste(sprintf("%s (%s)", ml$label, MISSING_LINK_LABEL[ml$problem]), collapse = "; "))
+}
+
 # Revisao 2, item C5: threshold notes for the Review step.
 threshold_warnings <- function(g) {
   th <- state_thresholds(g)

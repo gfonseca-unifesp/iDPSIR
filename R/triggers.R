@@ -31,7 +31,8 @@ state_thresholds <- function(g) {
   keep <- !is.na(level) & has_role(g, "state")
   if (!any(keep)) {
     return(data.frame(id = character(), level = numeric(), reference = numeric(), sd = numeric(),
-                      z = numeric(), direction = character(), stringsAsFactors = FALSE))
+                      z = numeric(), direction = character(), low = numeric(), high = numeric(),
+                      z_low = numeric(), z_high = numeric(), stringsAsFactors = FALSE))
   }
   ref <- suppressWarnings(as.numeric(V(g)$reference_value)); if (length(ref) == 0) ref <- rep(NA_real_, length(ids))
   sd <- suppressWarnings(as.numeric(V(g)$sd)); if (length(sd) == 0) sd <- rep(NA_real_, length(ids))
@@ -39,11 +40,56 @@ state_thresholds <- function(g) {
   ref_eff <- ifelse(is.na(ref), 1, ref)
   sd_eff <- ifelse(is.na(sd), 1, sd)
   z <- (level - ref_eff) / sd_eff
+  # Revisao 3 (D6): the threshold's uncertainty band, in the same units.
+  band <- function(a) { v <- suppressWarnings(as.numeric(vertex_attr(g, a))); if (length(v) == 0) rep(NA_real_, length(ids)) else v }
+  low <- band("threshold_low"); high <- band("threshold_high")
   data.frame(
     id = ids[keep], level = level[keep], reference = ref[keep], sd = sd[keep],
     z = z[keep], direction = ifelse(is.na(dirn[keep]), "auto", dirn[keep]),
+    low = low[keep], high = high[keep],
+    z_low = ((low - ref_eff) / sd_eff)[keep], z_high = ((high - ref_eff) / sd_eff)[keep],
     stringsAsFactors = FALSE
   )
+}
+
+# Revisao 3 (D6): is a deviation inside the threshold's uncertainty band
+# (between its lower and upper bound, in SD)? With "both", the band is
+# read on |deviation|. A State without a band is never "within".
+within_threshold_band <- function(x, th) {
+  if (nrow(th) == 0) return(logical())
+  lo <- ifelse(is.na(th$z_low), th$z, th$z_low)
+  hi <- ifelse(is.na(th$z_high), th$z, th$z_high)
+  has_band <- !is.na(th$z_low) | !is.na(th$z_high)
+  both <- th$direction == "both"
+  a <- ifelse(both, pmin(abs(lo), abs(hi)), pmin(lo, hi))
+  b <- ifelse(both, pmax(abs(lo), abs(hi)), pmax(lo, hi))
+  v <- ifelse(both, abs(x), x)
+  has_band & !is.na(v) & v >= a - 1e-12 & v <= b + 1e-12
+}
+
+# Threshold levels drawn uniformly within each band, for the confidence
+# readings: an n x k matrix (columns = States with a band), or NULL when no
+# State has one. Drawn with its own seed, so the strength draws (and every
+# earlier number) stay exactly as they were.
+resample_thresholds <- function(g, n, seed) {
+  th <- state_thresholds(g)
+  th <- th[!is.na(th$low) | !is.na(th$high), , drop = FALSE]
+  if (nrow(th) == 0) return(NULL)
+  lo <- ifelse(is.na(th$low), th$level, th$low)
+  hi <- ifelse(is.na(th$high), th$level, th$high)
+  with_local_seed(seed + 7919L, {
+    matrix(stats::runif(n * nrow(th), lo, hi), nrow = n, ncol = nrow(th), byrow = TRUE, dimnames = list(NULL, th$id))
+  })
+}
+
+# Sets one draw of threshold levels on a graph copy.
+apply_threshold_draw <- function(g_sim, draw) {
+  if (is.null(draw)) return(g_sim)
+  idx <- match(names(draw), V(g_sim)$name)
+  lv <- V(g_sim)$threshold_level
+  lv[idx] <- draw
+  V(g_sim)$threshold_level <- lv
+  g_sim
 }
 
 gate_is_open <- function(x, z, direction) {
@@ -72,7 +118,7 @@ state_gates <- function(g, p, B = effect_matrix(g), max_iter = 20) {
   th <- state_thresholds(g)
   if (nrow(th) == 0) {
     return(structure(
-      data.frame(id = character(), z = numeric(), deviation = numeric(), open = logical(), stringsAsFactors = FALSE),
+      data.frame(id = character(), z = numeric(), deviation = numeric(), open = logical(), uncertain = logical(), stringsAsFactors = FALSE),
       unstable = FALSE
     ))
   }
@@ -97,7 +143,8 @@ state_gates <- function(g, p, B = effect_matrix(g), max_iter = 20) {
     open <- rep(TRUE, nrow(th))
   }
   out <- data.frame(id = th$id, level = th$level, z = th$z, direction = th$direction,
-                    deviation = unname(dev), open = open, stringsAsFactors = FALSE)
+                    deviation = unname(dev), open = open,
+                    uncertain = within_threshold_band(unname(dev), th), stringsAsFactors = FALSE)
   attr(out, "unstable") <- unstable
   out
 }
@@ -149,7 +196,7 @@ format_triggers_table <- function(g, gates_pressure, gates_net) {
   lab <- V(g)$label[match(gates_pressure$id, V(g)$name)]
   dir <- ifelse(th$direction[idx] == "both", "either way", ifelse(th$z[idx] < 0, "falling", "rising"))
   oc <- function(x) ifelse(x, "open", "closed")
-  data.frame(
+  out <- data.frame(
     State = lab,
     Threshold = sprintf("%s (%s)", signif(th$level[idx], 4), dir),
     `Threshold (SD)` = round(th$z[idx], 2),
@@ -160,6 +207,18 @@ format_triggers_table <- function(g, gates_pressure, gates_net) {
     `Response closes it?` = ifelse(gates_pressure$open & !gates_net$open[match(gates_pressure$id, gates_net$id)], "Yes", "No"),
     check.names = FALSE, stringsAsFactors = FALSE
   )
+  # Revisao 3 (D6): band and whether the deviation falls inside it.
+  if (any(!is.na(th$low) | !is.na(th$high))) {
+    unc <- function(gt) { u <- gt$uncertain; if (is.null(u)) u <- rep(FALSE, nrow(gt)); u }
+    k <- match(gates_pressure$id, gates_net$id)
+    out$`Threshold band` <- ifelse(is.na(th$low[idx]) & is.na(th$high[idx]), "-",
+                                   sprintf("%s to %s", signif(ifelse(is.na(th$low[idx]), th$level[idx], th$low[idx]), 4),
+                                           signif(ifelse(is.na(th$high[idx]), th$level[idx], th$high[idx]), 4)))
+    out$Before <- paste0(out$Before, ifelse(unc(gates_pressure), " (within band)", ""))
+    out$After <- paste0(out$After, ifelse(unc(gates_net)[k], " (within band)", ""))
+    out <- out[, c("State", "Threshold", "Threshold band", setdiff(names(out), c("State", "Threshold", "Threshold band")))]
+  }
+  out
 }
 
 # Revisao 2, item C0: levels in the factor's own units at the last window,
@@ -181,16 +240,27 @@ temporal_level_table <- function(g, tr) {
   lb <- ref + sd_eff * tr$baseline[last, ids]
   ls <- ref + sd_eff * tr$scenario[last, ids]
   crossed <- rep("", length(ids))
+  in_band <- rep("", length(ids))
   if (nrow(tr$thresholds) > 0) {
+    th_all <- state_thresholds(g)
     for (k in seq_len(nrow(tr$thresholds))) {
       i <- match(tr$thresholds$id[k], ids)
       # The gate of window w reads the level of window w - 1, so the level
       # crossed the threshold in window w - 1.
       w <- which(tr$gates_scenario[, k])[1]
       crossed[i] <- if (is.na(w)) "not crossed" else sprintf("window %d", w - 1)
+      # Revisao 3 (D6): first window in which the State is inside the
+      # threshold's uncertainty band.
+      thk <- th_all[th_all$id == tr$thresholds$id[k], , drop = FALSE]
+      if (nrow(thk) == 1 && (!is.na(thk$low) || !is.na(thk$high))) {
+        dev <- tr$scenario[, thk$id]
+        inside <- within_threshold_band(dev, thk[rep(1, length(dev)), , drop = FALSE])
+        wb <- which(inside)[1]
+        in_band[i] <- if (is.na(wb)) "never" else sprintf("window %d", wb - 1)
+      }
     }
   }
-  data.frame(
+  out <- data.frame(
     Factor = V(g)$label[keep],
     `Initial level` = signif(ref[keep], 4),
     `Without response` = signif(lb[keep], 4),
@@ -200,6 +270,8 @@ temporal_level_table <- function(g, tr) {
     `Threshold crossed` = crossed[keep],
     check.names = FALSE, stringsAsFactors = FALSE
   )
+  if (any(nzchar(in_band[keep]))) out$`Inside the threshold band` <- in_band[keep]
+  out
 }
 
 # Revisao 2, item C0: linear strengths extrapolate; warn beyond 3 SD for

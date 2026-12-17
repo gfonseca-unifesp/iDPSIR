@@ -65,14 +65,22 @@ mod_wizard_server <- function(id) {
     ns <- session$ns
 
     data <- mod_data_server("data")
+    # Revisao 3 (D6): the State triggers of the scenario shown, for the
+    # Graph tab (filled once the Scenarios module exists).
+    shown_gates <- reactiveVal(NULL)
     graph_result <- mod_graph_server(
       "graph", data$schema, data$nodes, data$edges, data$graph, data$positions, data$set_positions,
-      epoch = data$epoch
+      epoch = data$epoch, scenario_gates = shown_gates
     )
     responses <- mod_responses_server(
       "responses", data$schema, data$nodes, data$edges, data$graph, data$scenario_state,
       epoch = data$epoch, graph_version = data$graph_version, restore_saved = data$saved_scenarios
     )
+    observe({
+      sc <- tryCatch(responses$shown_scenario(), error = function(e) NULL)
+      gates <- if (!is.null(sc) && !is.null(sc$gates_net) && nrow(sc$gates_net) > 0) sc$gates_net else NULL
+      if (!identical(gates, shown_gates())) shown_gates(gates)
+    })
     metrics_result <- mod_metrics_server("metrics", data$schema, data$graph)
     mod_report_server(
       "report", data$schema, data$nodes, data$edges, data$graph,

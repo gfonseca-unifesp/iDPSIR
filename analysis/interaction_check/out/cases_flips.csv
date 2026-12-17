@@ -1,0 +1,17 @@
+"mode","case","m","n","changed_pct","lost_pct","gained_pct"
+"joint","kenya",-0.5,12,0,0,0
+"pressures","kenya",-0.5,12,50,0,50
+"joint","port",-0.5,16,0,0,0
+"pressures","port",-0.5,16,37.5,0,37.5
+"joint","kenya",-0.25,12,0,0,0
+"pressures","kenya",-0.25,12,33.3333333333333,0,33.3333333333333
+"joint","port",-0.25,16,0,0,0
+"pressures","port",-0.25,16,12.5,0,12.5
+"joint","kenya",0.25,12,0,0,0
+"pressures","kenya",0.25,12,33.3333333333333,33.3333333333333,0
+"joint","port",0.25,16,0,0,0
+"pressures","port",0.25,16,50,50,0
+"joint","kenya",0.5,12,0,0,0
+"pressures","kenya",0.5,12,33.3333333333333,33.3333333333333,0
+"joint","port",0.5,16,0,0,0
+"pressures","port",0.5,16,50,50,0

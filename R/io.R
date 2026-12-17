@@ -5,6 +5,28 @@
 CURRENT_SAVEPOINT_VERSION <- "1.0"
 
 # =====================================================
+# EMPTY TEMPLATES (Revisao 3, 16/12)
+# =====================================================
+# Header-only CSVs to fill in a spreadsheet and import on the Start step.
+# Same columns, in the same order, as the supplement tables (S1-S3). The
+# app's "Download empty templates" links and templates/*.csv (written by
+# data-raw/templates_build.R) both come from here.
+
+TEMPLATE_FACTOR_COLUMNS <- c("id", "label", "dpsir_category", "subsystem", "self_regulation", "growth_rate",
+                             "growth_cap", "reference_value", "sd", "threshold_level", "threshold_low",
+                             "threshold_high", "threshold_direction",
+                             "endpoint_class", "value_v", "descriptor")
+TEMPLATE_LINK_COLUMNS <- c("from", "to", "interaction_type", "strength_class", "weight", "weight_low",
+                           "weight_high", "weight_source", "evidence_type", "reference")
+
+write_template_csv <- function(kind = c("factors", "links"), path) {
+  kind <- match.arg(kind)
+  cols <- if (kind == "factors") TEMPLATE_FACTOR_COLUMNS else TEMPLATE_LINK_COLUMNS
+  writeLines(paste(sprintf('"%s"', cols), collapse = ","), path)
+  invisible(path)
+}
+
+# =====================================================
 # IMPORTAR MATRIZES (CSV)
 # =====================================================
 
