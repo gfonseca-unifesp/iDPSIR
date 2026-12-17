@@ -737,7 +737,7 @@ mod_data_server <- function(id, seed = NULL) {
         textAreaInput(
           ns("nm_descriptor"), "Descriptor (optional)",
           value = d$descriptor %||% "", rows = 2,
-          placeholder = "A short, plain-language description of what this factor represents"
+          placeholder = "What the factor represents and, if any, its indicator (measured variable and unit)"
         ),
         footer = tagList(
           modalButton("Cancel"),

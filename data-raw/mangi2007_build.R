@@ -9,8 +9,8 @@
 #
 # Structure = the indicators of the article's Table 1 and sections 3.1-3.6,
 # simplified by one rule (DPSIR is for monitoring and management, not for
-# portraying every interaction): two indicators in a cause-effect chain are
-# not both monitored.
+# portraying every interaction): the same mechanism is not represented
+# twice, so States are not linked to States.
 #   - "Number of fishers" and "excessive exploitation" (3.2.1/3.2.2) are one
 #     chain -> one Pressure, general fishing effort.
 #   - The sea urchin release (3.3.3) is a chain fish predators -> urchins ->

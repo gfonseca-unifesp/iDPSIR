@@ -85,6 +85,14 @@ Only two things are required: the **factors**, each with its DPSIR level, and th
 says how many links rely on one. Empty tables to fill in a spreadsheet are in
 [`templates/`](templates/) (with a column dictionary) and on the app's Import card.
 
+**Factors and indicators.** A factor is a node of the network, defined as a concept
+(fishing effort, fish stock). An indicator, in the DPSIR sense used here, is the measured
+variable that represents it (kW-days of effort, stock biomass in kt), so there are
+Driver, Pressure, State, Impact and Response indicators. Ecological indicators of
+biodiversity monitoring (indicator species, biotic indices) enter as State or Impact
+indicators. Record each factor's indicator and unit in `descriptor`; a factor with none
+is a monitoring gap. See Box 1 of the accompanying paper.
+
 A factor without the links its level needs (a Pressure that reaches no State, a State
 that nothing moves, an Impact that nothing worsens, a Response that acts on nothing) is
 kept, drawn grey with a dashed border, and listed in the Review step, next to the
@@ -173,8 +181,9 @@ numbers.
   [`data-raw/mangi2007_build.R`](data-raw/mangi2007_build.R).
   - **The network:** every link cites the article's section, and every strength is a
     class. The only number is the 3.7%/yr population growth.
-  - **Monitoring rule:** no two indicators in one causal chain. The urchin story is one
-    State, sea-urchin density, fed by its own Pressure, triggerfish fishing.
+  - **Monitoring rule:** the same mechanism is not represented twice, so States are not
+    linked to States. The urchin story is one State, sea-urchin density, fed by its own
+    Pressure, triggerfish fishing.
   - **What it shows:** the 2007 measures neutralize nothing, even as written. Only full
     compliance neutralizes all three Impacts, for about two decades, until population
     growth overtakes it. The gap is compliance, not the choice of measures.
@@ -351,9 +360,10 @@ threshold's uncertainty band in the same units, e.g. a confidence interval; see
 [State triggers](#state-triggers)),
 `threshold_direction` (optional: `auto`, the default, reads the direction from the
 initial level; `both` counts a move of that size either way), `descriptor` (optional
-free-text description of what the factor represents — documentation only, not read by
-any calculation), `endpoint_class` (Impact only, optional: `ecological` — the default —,
-`service` or `welfare`) and `value_v` (Impact only, optional, 0–1: the social value of a
+free-text description of what the factor represents and, where there is one, its
+indicator: the measured variable and unit, e.g. "stock biomass, kt" — documentation
+only, not read by any calculation), `endpoint_class` (Impact only, optional:
+`ecological` — the default —, `service` or `welfare`) and `value_v` (Impact only, optional, 0–1: the social value of a
 service/welfare Impact, set by hand or with "Elicit values (swing weights)" on the Nodes
 step; always 1 for an ecological Impact). `interaction_type` also accepts the vocabulary
 of the relevance specification (increases/triggers/improves/sustains → positive,
