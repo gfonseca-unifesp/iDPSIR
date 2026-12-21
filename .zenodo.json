@@ -1,0 +1,31 @@
+{
+  "upload_type": "software",
+  "title": "iDPSIR: a guided, open app to test whether DPSIR responses are sufficient",
+  "version": "1.0.0",
+  "description": "<p>iDPSIR is an open R/Shiny app, also running in the browser without installation, to build Driver–Pressure–State–Impact–Response (DPSIR) causal networks with standardized link strengths and uncertainty bands, and to test whether planned management responses are sufficient to neutralize the worsening of each Impact. It reports confidence by resampling, State triggers, Impact priority, an optional simulation over time windows, and a ranked list of the data to collect first.</p><p>This release is the version described in Fonseca &amp; Davanso (submitted to Ocean &amp; Coastal Management). It includes the savepoints of all cases (including the first-run versions and the Sri Lankan variant), the validation and simulation-experiment scripts with the pre-registration, the tool-search protocol, empty templates of the factor and link tables, and the script that produces every number in the paper (data-raw/manuscript_build.R).</p><p>Browser version: https://gfonseca-unifesp.github.io/iDPSIR/</p>",
+  "creators": [
+    {
+      "name": "Fonseca, Gustavo",
+      "affiliation": "Instituto do Mar, Universidade Federal de São Paulo (UNIFESP), Santos, Brazil",
+      "orcid": "0000-0001-8625-4279"
+    },
+    {
+      "name": "Davanso, Marcela Bergo",
+      "affiliation": "Instituto do Mar, Universidade Federal de São Paulo (UNIFESP), Santos, Brazil; Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (IBAMA), Santos, Brazil"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "DPSIR",
+    "causal networks",
+    "adaptive management",
+    "monitoring design",
+    "response sufficiency",
+    "decision support",
+    "structural uncertainty",
+    "R",
+    "Shiny"
+  ]
+}
