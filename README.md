@@ -611,6 +611,8 @@ iDPSIR/
 
 ## License and citation
 
-MIT (see [`LICENSE`](LICENSE)). Authors: Gustavo Fonseca and Marcela Bergo Davanso
-(Instituto do Mar, Universidade Federal de São Paulo, UNIFESP). To cite iDPSIR, use
-[`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this repository").
+MIT (see [`LICENSE`](LICENSE)). Authors: Gustavo Fonseca (Instituto do Mar, Universidade
+Federal de São Paulo, UNIFESP) and Marcela Bergo Davanso (UNIFESP and IBAMA). To cite
+iDPSIR, use [`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this
+repository"). Each release is archived on Zenodo with its own DOI; version 1.0.0 is the
+one described in the paper (changes in [`NEWS.md`](NEWS.md)).

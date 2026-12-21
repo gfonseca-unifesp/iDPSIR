@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use iDPSIR, please cite it as below."
-title: "iDPSIR: build and analyse DPSIR causal networks for environmental management"
+title: "iDPSIR: a guided, open app to test whether DPSIR responses are sufficient"
 type: software
-version: 0.9.0
-date-released: 2026-09-30
+version: 1.0.0
+date-released: 2026-12-21
 license: MIT
 repository-code: "https://github.com/gfonseca-unifesp/iDPSIR"
 url: "https://gfonseca-unifesp.github.io/iDPSIR/"
@@ -11,14 +11,18 @@ authors:
   - family-names: Fonseca
     given-names: Gustavo
     email: gfonseca@unifesp.br
-    affiliation: "Universidade Federal de São Paulo (UNIFESP)"
+    affiliation: "Instituto do Mar, Universidade Federal de São Paulo (UNIFESP), Santos, Brazil"
+    orcid: "https://orcid.org/0000-0001-8625-4279"
   - family-names: Davanso
     given-names: Marcela Bergo
-    affiliation: "Universidade Federal de São Paulo (UNIFESP)"
+    affiliation: "Instituto do Mar, Universidade Federal de São Paulo (UNIFESP), Santos, Brazil; Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (IBAMA), Santos, Brazil"
 keywords:
   - DPSIR
-  - environmental management
   - causal networks
-  - path analysis
+  - adaptive management
+  - monitoring design
+  - response sufficiency
+  - decision support
+  - structural uncertainty
   - R
   - Shiny
