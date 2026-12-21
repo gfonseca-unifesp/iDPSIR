@@ -1,6 +1,7 @@
 # iDPSIR
 
 [![Try it live](https://img.shields.io/badge/Try_it_live-online_demo-2ea44f)](https://gfonseca-unifesp.github.io/iDPSIR/)
+[![DOI](https://zenodo.org/badge/github/1311355421.svg)](https://doi.org/10.5281/zenodo.25493795)
 
 **From DPSIR diagram to management decision.** iDPSIR is an open R/Shiny application
 that tests whether management responses are *sufficient* on a
@@ -614,5 +615,7 @@ iDPSIR/
 MIT (see [`LICENSE`](LICENSE)). Authors: Gustavo Fonseca (Instituto do Mar, Universidade
 Federal de São Paulo, UNIFESP) and Marcela Bergo Davanso (UNIFESP and IBAMA). To cite
 iDPSIR, use [`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this
-repository"). Each release is archived on Zenodo with its own DOI; version 1.0.0 is the
-one described in the paper (changes in [`NEWS.md`](NEWS.md)).
+repository"). Each release is archived on Zenodo with its own DOI: version 1.0.0, the one
+described in the paper, is [10.5281/zenodo.25493796](https://doi.org/10.5281/zenodo.25493796);
+[10.5281/zenodo.25493795](https://doi.org/10.5281/zenodo.25493795) always points to the
+latest version (changes in [`NEWS.md`](NEWS.md)).
