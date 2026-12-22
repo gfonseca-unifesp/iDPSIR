@@ -1,5 +1,5 @@
 # analysis/templates/validate_network.R: the generic template of step 6
-# (Supplement S7). Run on the Sri Lankan case, it reproduces the numbers the
+# (Supplement S2). Run on the Sri Lankan case, it reproduces the numbers the
 # manuscript cites (val.* and var.* in fixtures/manuscript_numbers.json).
 
 source("../../analysis/templates/validate_network.R")

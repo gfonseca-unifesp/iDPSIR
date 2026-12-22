@@ -1,22 +1,24 @@
 # =====================================================
-# Manuscript v7 - figures in print resolution (Revisao 3, E8)
+# Manuscript v12 - figures in print resolution (Revisao 3, E8)
 # =====================================================
 #
-# One script for the six figures of manuscrito_v7/MANUSCRIPT_full_7.md, each
+# One script for the five figures of the manuscript (numbering of v12), each
 # as PNG (600 dpi), TIFF (600 dpi, LZW) and vector PDF, at Elsevier widths
 # (single column 90 mm, 1.5 column 140 mm, full page 190 mm), sans-serif text
 # at 7-9 pt in print, Okabe-Ito colours.
-#   Fig. 1  workflow cycle (7 steps)              - drawn here (was fig_workflow.py)
-#   Fig. 2  software: guided workflow + layers   - drawn here (was manuscrito_v6/fig1.py)
-#   Fig. 3  port: (a) network, (b) temporal, scenario 4 (runoff treatment late)
-#   Fig. 4  Kenya: (a) network, (b) temporal, scenario 4 over 30 years
-#   Fig. 5  Sri Lanka: (a) network, (b) out-of-sample test of the effort
-#   Fig. 6  simulated networks (a)-(d), read from analysis/sim_networks/out (never rerun)
-# Figures 1 and 2 were matplotlib scripts written elsewhere; they are redrawn
-# in base R so that one script, on any machine with R, makes every figure.
+#   Fig. 1  software: guided workflow + layers   - drawn here (was manuscrito_v6/fig1.py)
+#   Fig. 2  port: (a) network, (b) temporal, scenario 4 (runoff treatment late)
+#   Fig. 3  Kenya: (a) network, (b) temporal, scenario 4 over 30 years
+#   Fig. 4  Sri Lanka: (a) network, (b) out-of-sample test of the effort
+#   Fig. 5  simulated networks (a)-(d), read from analysis/sim_networks/out (never rerun)
+# The workflow cycle (7 steps) was Fig. 1 until v11; it now illustrates the
+# README only (docs/figures/workflow.png and .svg, --workflow).
+# Fig. 1 and the workflow were matplotlib scripts written elsewhere; they are
+# redrawn in base R so that one script, on any machine with R, makes them all.
 #
 # Run from the repository root:
-#   Rscript data-raw/manuscript_figures.R [out_dir]   (default manuscrito_v8/fig_hr)
+#   Rscript data-raw/manuscript_figures.R [out_dir]   (default manuscrito_v12/fig_hr)
+#   Rscript data-raw/manuscript_figures.R --workflow  (only the README figure)
 
 MS_PT <- 8                        # device point size: cex 1 = 8 pt in print
 MS_DPI <- 600
@@ -66,10 +68,15 @@ ms_letter <- function(letter) {
 ms_region <- function(x0, x1, y0, y1) c(x0, x1, y0, y1)
 
 # ---------------------------------------------------------------------------
-# Fig. 1 - workflow cycle
+# README - workflow cycle (docs/figures/workflow)
 # ---------------------------------------------------------------------------
-fig1_workflow <- function() {
-  fill <- c("#dbe7f3", "#dbe7f3", "#e3f1e7", "#e3f1e7", "#f6e3c6", "#f6e3c6", "#f3e4ea")
+# The boxes run from light blue to blue-green, step 1 to 7: the colour only
+# shows the order of the cycle. Lightness falls steadily, so the order also
+# reads without colour vision, and the text keeps a contrast of 4.5:1 or more.
+WORKFLOW_FILL <- grDevices::colorRampPalette(c("#e6f0fa", "#a9d3e6", "#82cdc1"), space = "Lab")(7)
+
+fig_workflow <- function() {
+  fill <- WORKFLOW_FILL
   steps <- list(
     c("1  Frame the question", "Which Impacts, responses,\ntime unit and values?", "defines 'sufficient'"),
     c("2  Draw structure & signs", "How does the problem work,\nand on what evidence?", "source and evidence per link"),
@@ -119,9 +126,9 @@ fig1_workflow <- function() {
 }
 
 # ---------------------------------------------------------------------------
-# Fig. 2 - software: guided workflow and layered architecture
+# Fig. 1 - software: guided workflow and layered architecture
 # ---------------------------------------------------------------------------
-fig2_architecture <- function() {
+fig1_architecture <- function() {
   C_STEP <- "#dbe7f3"; C_EXPL <- "#f6e3c6"; C_UI <- "#e4ecf7"; C_CORE <- "#e3f1e7"; C_PERS <- "#f3e4ea"
   graphics::par(mar = c(0, 0, 0, 0), lheight = 1.1)
   graphics::plot.new()
@@ -287,8 +294,8 @@ ms_case_figure <- function(g, schema, lay, draw_b, b_mm, width_mm = 190, node_ce
   list(draw = draw, height_mm = round(total))
 }
 
-# Fig. 3 - port; (b) scenario 4, runoff treatment starting late.
-fig3_port <- function(root = ".") {
+# Fig. 2 - port; (b) scenario 4, runoff treatment starting late.
+fig2_port <- function(root = ".") {
   x <- ms_load("example_port", root)
   d <- x$sp$saved_scenarios[[4]]
   tr <- simulate_temporal_pair(x$g, x$pv(d$pressure_strengths), x$pv(d$strengths), windows = 12, stop_rule = "fixed",
@@ -298,8 +305,8 @@ fig3_port <- function(root = ".") {
   ms_case_figure(x$g, x$sp$schema, lay, function(region) ms_temporal_panels(tb, region, "Window (season)", ncol = 4), b_mm = 62)
 }
 
-# Fig. 4 - Kenya; (b) scenario 4, all measures fully complied, 30 years.
-fig4_kenya <- function(root = ".") {
+# Fig. 3 - Kenya; (b) scenario 4, all measures fully complied, 30 years.
+fig3_kenya <- function(root = ".") {
   x <- ms_load("example_mangi", root)
   d <- x$sp$saved_scenarios[[4]]
   tr <- simulate_temporal_pair(x$g, build_press_vector(x$g, d$pressure_active, d$pressure_strengths / 100),
@@ -310,7 +317,7 @@ fig4_kenya <- function(root = ".") {
                  node_cex = 1.9)
 }
 
-# Fig. 5 - Sri Lanka; (b) out-of-sample test of the effort.
+# Fig. 4 - Sri Lanka; (b) out-of-sample test of the effort.
 ms_validation_panel <- function(region, root = ".") {
   f <- utils::read.csv(file.path(root, "analysis/validation_srilanka/out/forecast.csv"), stringsAsFactors = FALSE)
   m <- utils::read.csv(file.path(root, "analysis/validation_srilanka/out/metrics.csv"), stringsAsFactors = FALSE)
@@ -343,16 +350,16 @@ ms_validation_panel <- function(region, root = ".") {
                           m$rmse[1], m$bias[1], 100 * m$band_coverage_90[1]), side = 3, line = 0.3, cex = 0.875, col = INK)
 }
 
-fig5_srilanka <- function(root = ".") {
+fig4_srilanka <- function(root = ".") {
   x <- ms_load("example_gnanapragasam", root)
   lay <- ms_network_layout(x$g, x$sp$schema, wrap = 22)
   ms_case_figure(x$g, x$sp$schema, lay, function(region) ms_validation_panel(region, root), b_mm = 64)
 }
 
 # ---------------------------------------------------------------------------
-# Fig. 6 - simulated networks, read from analysis/sim_networks/out
+# Fig. 5 - simulated networks, read from analysis/sim_networks/out
 # ---------------------------------------------------------------------------
-fig6_data <- function(root = ".") {
+fig5_data <- function(root = ".") {
   out <- file.path(root, "analysis/sim_networks/out")
   o <- load_sim_outputs(out)
   rates <- utils::read.csv(file.path(out, "change_rates.csv"), stringsAsFactors = FALSE)
@@ -365,7 +372,7 @@ fig6_data <- function(root = ".") {
   list(rates = rates, rf = rf, near = near, kt = kt)
 }
 
-fig6_simulated <- function(dat) {
+fig5_simulated <- function(dat) {
   function() {
     # mfrow shrinks the text to 83%: set it back, so the sizes below are the
     # printed ones (titles ~9.6 pt, axes 9 pt, bar labels 8 pt, at 8 pt base).
@@ -414,25 +421,24 @@ fig6_simulated <- function(dat) {
 # All figures
 # ---------------------------------------------------------------------------
 MS_FIGURES <- data.frame(
-  stem = c("fig1_workflow", "fig2_architecture", "fig3_port", "fig4_kenya", "fig5_srilanka", "fig6_simulated"),
+  stem = c("fig1_architecture", "fig2_port", "fig3_kenya", "fig4_srilanka", "fig5_simulated"),
   width_mm = 190,
-  height_mm = c(156, 154, NA, NA, NA, 170),   # NA: from the network's content
-  content = c("Workflow cycle (7 steps)", "Software: guided workflow and layered architecture",
+  height_mm = c(154, NA, NA, NA, 170),   # NA: from the network's content
+  content = c("Software: guided workflow and layered architecture",
               "Port: (a) network; (b) temporal, scenario 4 (runoff treatment late)",
               "Kenya: (a) network; (b) temporal, scenario 4, 30 years",
               "Sri Lanka: (a) network; (b) out-of-sample test of the effort",
               "Simulated networks (a)-(d)"),
   stringsAsFactors = FALSE)
 
-manuscript_figures <- function(root = ".", out_dir = "manuscrito_v8/fig_hr", which = MS_FIGURES$stem) {
+manuscript_figures <- function(root = ".", out_dir = "manuscrito_v12/fig_hr", which = MS_FIGURES$stem) {
   dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
   draws <- list(
-    fig1_workflow = function() list(draw = fig1_workflow),
-    fig2_architecture = function() list(draw = fig2_architecture),
-    fig3_port = function() fig3_port(root),
-    fig4_kenya = function() fig4_kenya(root),
-    fig5_srilanka = function() fig5_srilanka(root),
-    fig6_simulated = function() list(draw = fig6_simulated(fig6_data(root))))
+    fig1_architecture = function() list(draw = fig1_architecture),
+    fig2_port = function() fig2_port(root),
+    fig3_kenya = function() fig3_kenya(root),
+    fig4_srilanka = function() fig4_srilanka(root),
+    fig5_simulated = function() list(draw = fig5_simulated(fig5_data(root))))
   done <- MS_FIGURES
   for (s in which) {
     k <- which(MS_FIGURES$stem == s)
@@ -445,13 +451,23 @@ manuscript_figures <- function(root = ".", out_dir = "manuscrito_v8/fig_hr", whi
   invisible(done[done$stem %in% which, ])
 }
 
+# The README figure: docs/figures/workflow.png (200 dpi) and .svg.
+workflow_figure <- function(root = ".") {
+  out <- file.path(root, "docs/figures")
+  dir.create(out, showWarnings = FALSE, recursive = TRUE)
+  for (f in c("png", "svg")) {
+    export_figure(fig_workflow, file.path(out, paste0("workflow.", f)), f, 190, 156, dpi = 200, font_pt = MS_PT)
+  }
+  message("Written: ", out, "/workflow.{png,svg}")
+}
+
 if (sys.nframe() == 0) {
   args <- commandArgs(trailingOnly = TRUE)
-  out_dir <- if (length(args) >= 1 && !startsWith(args[1], "--")) args[1] else "manuscrito_v8/fig_hr"
+  out_dir <- if (length(args) >= 1 && !startsWith(args[1], "--")) args[1] else "manuscrito_v12/fig_hr"
   only <- sub("^--only=", "", grep("^--only=", args, value = TRUE))
   setwd("tests/testthat"); suppressMessages(suppressWarnings(source("helper-setup.R"))); setwd("../..")
   suppressMessages({ library(shiny); source("R/modules/mod_responses.R") })
   source("data-raw/manuscript_build.R")
   source("analysis/sim_networks/analyze.R")
-  manuscript_figures(out_dir = out_dir, which = if (length(only)) strsplit(only, ",")[[1]] else MS_FIGURES$stem)
+  if ("--workflow" %in% args) workflow_figure() else manuscript_figures(out_dir = out_dir, which = if (length(only)) strsplit(only, ",")[[1]] else MS_FIGURES$stem)
 }

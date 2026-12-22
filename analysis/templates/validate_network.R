@@ -1,6 +1,6 @@
 # =====================================================
 # Template - testing an iDPSIR network against observed data
-# (step 6 of the workflow, done outside the app; Supplement S7)
+# (step 6 of the workflow, done outside the app; Supplement S2)
 # =====================================================
 #
 # Three tasks the application does not perform, run here with the
@@ -286,7 +286,7 @@ vn_compare <- function(models, all_years, fit_years, test_years) {
 }
 
 # ---------------------------------------------------------------------------
-# Figure in the style of Fig. 5b of the paper
+# Figure in the style of Fig. 4b of the paper
 # ---------------------------------------------------------------------------
 vn_plot_validation <- function(v, ylab = "Observed factor (own units)", xlab = "Year", ylim = NULL) {
   f <- v$forecast

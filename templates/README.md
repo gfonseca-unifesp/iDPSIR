@@ -15,7 +15,7 @@ the app or in the file. The app checks the file when you import it and lists any
 with its row number.
 
 Filled-in examples with the same columns: the supplement tables of the paper
-(`S1_port_*`, `S2_kenya_*`, `S3_srilanka_*`) and `data/` in this repository.
+([`supplement/`](../supplement/): `S5_port_*`, `S6_kenya_*`, `S7_srilanka_*`) and `data/` in this repository.
 
 ## Factors (`factors_template.csv`)
 

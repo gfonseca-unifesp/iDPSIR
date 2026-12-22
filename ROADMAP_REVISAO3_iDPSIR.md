@@ -288,7 +288,7 @@ O Claude Code prepara os materiais, a instrumentação e a análise. **A coleta 
 - Para cada ferramenta, preencher as 9 colunas da Tabela 1 **com a fonte de cada célula**. Incluir QPress, LoopAnalyst, Mental Modeler, Netica ou GeNIe, shinyBN, DAGitty, Ecopath with Ecosim, Vensim ou Stella (DPSIR + dinâmica de sistemas) e a ferramenta do modelo de medidas do Báltico (Ahtiainen et al., 2025), se estiver disponível.
 - Corrigir as células da Tabela 1 que a busca contradisser. Revisar a linha do QPress em "Response sufficiency", já que o QPress avalia cenários de manejo como press.
 
-**Pronto quando:** a tabela tem fonte para cada célula e o manuscrito pode dizer "we found no openly available tool that… (search protocol in Supplement S5)".
+**Pronto quando:** a tabela tem fonte para cada célula e o manuscrito pode dizer "we found no openly available tool that… (search protocol in Supplement S1)".
 
 ---
 
@@ -321,6 +321,27 @@ Na ordem:
 3. Acrescentar Code/Data availability, Acknowledgements, Funding, Competing interests, CRediT e a **declaração de uso de IA** (rascunho na revisão).
 4. Release v1.0.0 com DOI no Zenodo (A-1) e material suplementar S1–S5.
 5. Rodar de novo a `/top-journal-review` na versão 6.
+
+---
+
+## Futuro (v1.1) — Aba "Validation" no app — NÃO IMPLEMENTAR AGORA
+
+**Origem:** comentário dos autores na v11 do manuscrito; decisão de 22/12/2026: fica para uma versão futura.
+
+**O que faria:** rodar no app o que hoje está em `analysis/templates/validate_network.R`:
+- importar uma série observada (CSV: tempo e valor) de um fator com referência e DP;
+- escolher as ligações (ou taxas de crescimento) a ajustar e o período de calibração;
+- ajustar as forças e prever fora da amostra contra persistência e tendência, com banda de 90%;
+- comparar redes alternativas (cenários ou savepoints salvos) por AIC/AICc.
+
+**Viabilidade:**
+- *Dependências:* nenhuma nova. O template usa só o motor do app, `igraph` e pacotes base (`stats`, `graphics`, `utils`).
+- *Tempo medido* no R 4.5.1 local, caso do Sri Lanka (17 fatores, 2 parâmetros, 16 anos): calibração 1 s; validação com 500 sorteios 7 s; com origem móvel de 5 anos 10 s; template inteiro, com a comparação de três redes e a carga do motor, 29 s.
+- *Navegador (shinylive):* ainda **não medido**. Espera-se que o WebAssembly seja mais lento que o R nativo, e o cálculo longo travaria a tela. Medir antes de decidir.
+- *Mitigação:* cálculo só por botão, com barra de progresso; menos sorteios por padrão na demo (p.ex. 100); origem móvel opcional.
+- *Desenho:* mover as funções `vn_*` para `R/validation.R` e manter o template como chamada delas, para que os números congelados (`val.*`, `var.*`) continuem valendo. Avisar quando houver poucos anos por parâmetro, quando a força bater no limite e quando os resíduos forem autocorrelacionados.
+
+**O que mudaria no artigo:** passo 6 e Tabela 2 (o teste passaria a ser feito no app); §3 (nova aba, Figura 1); Suplemento S2 (de "métodos fora do app" para "validação", com o script como alternativa); Limitações.
 
 ---
 

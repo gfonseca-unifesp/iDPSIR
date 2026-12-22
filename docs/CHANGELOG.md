@@ -4282,3 +4282,15 @@ sincronizados (Results, Temporal, Interpretation); aplicar um cenário mostra-o 
 a tabela de suficiência. Relatório: seção Interpretation (opção marcada por padrão) antes de
 "Response sufficiency". Testado ao vivo com o Mangi (sem aplicar, trocando de cenário nos três
 lugares, aplicando, relatório), sem erros no servidor; `test-interpretation.R` novo.
+
+## Versão 1.0.1: suplementos e figuras renumerados (22/12/2026)
+
+Manuscrito v12: a Figura 1 (fluxo de trabalho) saiu do artigo e as Figuras 2–6 passaram a
+1–5; os suplementos seguem a ordem da primeira citação (S5→S1, S7→S2, S6→S3, S8→S4, S1→S5,
+S2→S6, S3→S7, S4→S8). Atualizados `data-raw/manuscript_supplement.R` (nomes de saída),
+`data-raw/manuscript_figures.R` (nomes `fig1_architecture` … `fig5_simulated`), testes,
+README, `templates/README.md`, `PROTOCOLO.md` e o template de validação. A figura do fluxo
+foi para o README com gradiente de azul a verde-azulado do passo 1 ao 7
+(`Rscript data-raw/manuscript_figures.R --workflow` → `docs/figures/`). Nenhum número muda.
+As tabelas S5–S7 (CSV e md) passaram a ser versionadas em `supplement/`.
+Adiada para a v1.1: aba "Validation" no app (ver o roadmap da Revisão 3).

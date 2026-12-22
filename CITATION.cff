@@ -2,16 +2,16 @@ cff-version: 1.2.0
 message: "If you use iDPSIR, please cite it as below."
 title: "iDPSIR: a guided, open app to test whether DPSIR responses are sufficient"
 type: software
-version: 1.0.0
-doi: 10.5281/zenodo.25493796
+version: 1.0.1
+doi: 10.5281/zenodo.25493795
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.25493796
-    description: "Version 1.0.0, described in the paper"
   - type: doi
     value: 10.5281/zenodo.25493795
     description: "Concept DOI: all versions, resolves to the latest"
-date-released: 2026-12-21
+  - type: doi
+    value: 10.5281/zenodo.25493796
+    description: "Version 1.0.0"
+date-released: 2026-12-22
 license: MIT
 repository-code: "https://github.com/gfonseca-unifesp/iDPSIR"
 url: "https://gfonseca-unifesp.github.io/iDPSIR/"

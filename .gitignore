@@ -17,6 +17,7 @@ exports/
 !docs/example_gnanapragasam_*.png
 !docs/example_port_*.png
 !docs/example_mangi_*.png
+!docs/figures/*.png
 
 # Sistema operacional
 .DS_Store
