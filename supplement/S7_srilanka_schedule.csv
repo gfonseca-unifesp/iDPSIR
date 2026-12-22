@@ -1,0 +1,6 @@
+"scenario","role","factor","strength_pct","mode","start","duration"
+"Published scenario, 2005-2030","pressure","Indian trawler incursions",100,"every window","1","all (26)"
+"Published scenario, 2005-2030","response","Post-tsunami aid (2005-2009)",100,"for a period","1","5"
+"Published scenario, 2005-2030","response","Post-war aid (2010-2012)",100,"for a period","6","3"
+"Published scenario, 2005-2030","response","Effort-based quota",85,"for a period","18","13"
+"Published scenario, 2005-2030","response","Combating poaching",100,"for a period","18","13"

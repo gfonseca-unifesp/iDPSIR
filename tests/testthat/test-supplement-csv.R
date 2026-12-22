@@ -1,4 +1,4 @@
-# The CSVs of factors and links in the supplement (S1-S3) load with
+# The CSVs of factors and links in the supplement (S5-S7) load with
 # Start -> Import CSV files, exactly as the app imports them (fread ->
 # preflight_import() -> import_matrices()), and rebuild the same network as
 # the published savepoint: same nodes, links, signs and strengths, and the
@@ -49,8 +49,8 @@ same_verdicts <- function(g_csv, g_sp, pressure, response) {
   expect_equal(a$net[match(b$id, a$id)], b$net, tolerance = 1e-9)
 }
 
-test_that("S1 (port): the CSVs import without errors or warnings and rebuild the savepoint", {
-  r <- import_like_app("S1_port")
+test_that("S5 (port): the CSVs import without errors or warnings and rebuild the savepoint", {
+  r <- import_like_app("S5_port")
   expect_length(r$preflight$blocking, 0)
   expect_length(r$preflight$warnings, 0)
   sp <- read_savepoint("../../docs/example_port.idpsir.json")
@@ -59,8 +59,8 @@ test_that("S1 (port): the CSVs import without errors or warnings and rebuild the
   same_verdicts(r$g, g_sp, d$pressure_strengths[d$pressure_active], d$strengths[d$active])
 })
 
-test_that("S2 (Kenya): the CSVs import without errors or warnings and rebuild the savepoint", {
-  r <- import_like_app("S2_kenya")
+test_that("S6 (Kenya): the CSVs import without errors or warnings and rebuild the savepoint", {
+  r <- import_like_app("S6_kenya")
   expect_length(r$preflight$blocking, 0)
   expect_length(r$preflight$warnings, 0)
   sp <- read_savepoint("../../docs/example_mangi.idpsir.json")
@@ -69,8 +69,8 @@ test_that("S2 (Kenya): the CSVs import without errors or warnings and rebuild th
   same_verdicts(r$g, g_sp, d$pressure_strengths[d$pressure_active], d$strengths[d$active])
 })
 
-test_that("S3 (Sri Lanka): the CSVs import and rebuild the savepoint, including the temporal reading", {
-  r <- import_like_app("S3_srilanka")
+test_that("S7 (Sri Lanka): the CSVs import and rebuild the savepoint, including the temporal reading", {
+  r <- import_like_app("S7_srilanka")
   expect_length(r$preflight$blocking, 0)
   expect_length(r$preflight$warnings, 0)
   sp <- read_savepoint("../../docs/example_gnanapragasam.idpsir.json")

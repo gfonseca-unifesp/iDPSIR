@@ -2,7 +2,7 @@
 
 **Goal:** a documented, repeatable search for openly available tools that model causal networks
 in social–ecological systems, so that the manuscript can state what exists and what does not
-("we found no openly available tool that ...", Supplement S5), with a source for every cell of
+("we found no openly available tool that ...", Supplement S1), with a source for every cell of
 Table 1.
 
 ## 1. Inclusion criteria
@@ -35,7 +35,7 @@ Table 1.
 `("DPSIR" OR "qualitative network" OR "loop analysis" OR "fuzzy cognitive map") ("R package" OR "Shiny" OR "web application" OR "software") ("management" OR "sufficiency" OR "effectiveness of measures")`
 
 **Record for each database:** date, exact string, number of hits, number screened by title and
-abstract, number read in full, number included - a PRISMA-style flow in Supplement S5.
+abstract, number read in full, number included - a PRISMA-style flow in Supplement S1.
 
 ## 3. What each cell of Table 1 means (coding rules)
 
@@ -94,5 +94,5 @@ manuscript's Table 1 and text:
 
 - Run strings A and B in WoS, Scopus, Scholar and the four journals; fill the flow counts.
 - Read in full: Bryhn et al. 2026, Ahtiainen et al. (volume/year).
-- Revise Table 1 with the rows and cells above; add Supplement S5 (this protocol, the flow and
+- Revise Table 1 with the rows and cells above; add Supplement S1 (this protocol, the flow and
   `tabela_ferramentas.csv`).

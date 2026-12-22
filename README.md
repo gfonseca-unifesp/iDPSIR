@@ -58,6 +58,8 @@ the statistical tests against observed series, runs outside it, in R scripts tha
 the same saved network and use the same engine
 ([`analysis/templates/validate_network.R`](analysis/templates/validate_network.R)).
 
+![The seven steps drawn as a cycle, from framing the question to deciding, monitoring and returning; every limitation found becomes a monitoring or data need](docs/figures/workflow.png)
+
 | Step | Question | What iDPSIR shows | For decision and monitoring |
 |---|---|---|---|
 | 1. Frame the question | Which Impacts, responses, time unit and values? | Schema with custom levels; Impact classes and values (swing weights) | Defines what "sufficient" means; who set the values is recorded |
@@ -113,7 +115,7 @@ and the team decides whether it is a mistake or a link still to find.
 | Impact class and value v | ecological, v = 1 | Priority |
 | Scenario: pushed factors and strengths (100% = 1 SD, up to 500%); mode (every window, once, or a period) | — / every window | Everything downstream |
 
-The tutorial and [Data format](#data-format) below describe every field. Supplement S6
+The tutorial and [Data format](#data-format) below describe every field. Supplement S3
 of the accompanying paper explains each input and result in plain terms, with examples
 from the three cases.
 
@@ -527,10 +529,12 @@ typical variation also takes its push in its own units. Older files with an
   accompanying paper cites:
   - `data-raw/manuscript_build.R` computes the numbers;
   - `data-raw/manuscript_tables.R` writes the tables, checked against the text;
-  - `data-raw/manuscript_figures.R` draws the six figures at 600 dpi, with the same
-    exporter and network drawing as the app;
-  - `data-raw/manuscript_supplement.R` writes the tables of Supplements S1–S3 (factors,
-    links, scenarios with their schedules, Data needs).
+  - `data-raw/manuscript_figures.R` draws the five figures at 600 dpi, with the same
+    exporter and network drawing as the app, and the workflow figure of this README
+    (`docs/figures/workflow.png` and `.svg`);
+  - `data-raw/manuscript_supplement.R` writes the tables of Supplements S5–S7 (factors,
+    links, scenarios with their schedules, Data needs), kept in
+    [`supplement/`](supplement/).
 
   The cited numbers are frozen in `tests/testthat/fixtures/manuscript_numbers.json`, so a
   change of the engine that alters one of them fails the suite.
@@ -615,7 +619,8 @@ iDPSIR/
 MIT (see [`LICENSE`](LICENSE)). Authors: Gustavo Fonseca (Instituto do Mar, Universidade
 Federal de São Paulo, UNIFESP) and Marcela Bergo Davanso (UNIFESP and IBAMA). To cite
 iDPSIR, use [`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this
-repository"). Each release is archived on Zenodo with its own DOI: version 1.0.0, the one
-described in the paper, is [10.5281/zenodo.25493796](https://doi.org/10.5281/zenodo.25493796);
+repository"). Each release is archived on Zenodo with its own DOI;
 [10.5281/zenodo.25493795](https://doi.org/10.5281/zenodo.25493795) always points to the
-latest version (changes in [`NEWS.md`](NEWS.md)).
+latest version. Version 1.0.1 numbers the supplement files as in the paper; version 1.0.0
+([10.5281/zenodo.25493796](https://doi.org/10.5281/zenodo.25493796)) has the same engine
+and results with the earlier numbering (changes in [`NEWS.md`](NEWS.md)).

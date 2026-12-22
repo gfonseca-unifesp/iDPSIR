@@ -1,7 +1,7 @@
 Type: Project
 Package: iDPSIR
 Title: Build and Analyse DPSIR Causal Networks for Environmental Management
-Version: 1.0.0
+Version: 1.0.1
 Authors@R:
     c(person("Gustavo", "Fonseca", email = "gfonseca@unifesp.br", role = c("aut", "cre")),
       person("Marcela Bergo", "Davanso", role = "aut"))
